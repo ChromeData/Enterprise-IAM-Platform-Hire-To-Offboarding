@@ -2,7 +2,8 @@
 import json, os, re, sys
 sys.dont_write_bytecode = True
 repo = sys.argv[1]; here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(repo, "demo", "build"))
+DEMO = "lab/demo"
+sys.path.insert(0, os.path.join(repo, DEMO, "build"))
 from chapters import CHAPTERS, GROUPS
 from oidc_sections import SECTIONS
 BLOB = "https://github.com/ChromeData/contoso-health-identity-lab/blob/main/"
@@ -14,14 +15,14 @@ SHORT = {
 }
 def links(c):
     """The Code, Test, Evidence, Decision and Runbook rows of the chapter page. First link of each."""
-    t = open(os.path.join(repo, "demo", "chapters", c["loop"] + ".md"), encoding="utf-8").read()
+    t = open(os.path.join(repo, DEMO, "chapters", c["loop"] + ".md"), encoding="utf-8").read()
     out = []
     for kind, cell in re.findall(r"^\| \*\*(\w+)\*\* \| (.+) \|$", t, re.M):
         m = re.search(r"\]\(([^)]+)\)", cell)
         if m:
             u = m[1]
             if not u.startswith("http"):
-                u = BLOB + os.path.normpath(os.path.join("demo/chapters", u)).replace("\\", "/")
+                u = BLOB + os.path.normpath(os.path.join(DEMO, "chapters", u)).replace("\\", "/")
             out.append([{"Evidence": "Proof"}.get(kind, kind), u])
     return out
 rows = [dict(id="oidc", group="OIDC And OAuth 2.0", title="OIDC And OAuth 2.0", length="Filming next",
