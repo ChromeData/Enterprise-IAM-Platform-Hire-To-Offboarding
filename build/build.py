@@ -25,9 +25,30 @@ def links(c):
                 u = BLOB + os.path.normpath(os.path.join(DEMO, "chapters", u)).replace("\\", "/")
             out.append([{"Evidence": "Proof"}.get(kind, kind), u])
     return out
-rows = [dict(id="oidc", group="OIDC And OAuth 2.0", title="OIDC And OAuth 2.0", length="Filming next",
-             text="Sign-in, tokens, consent, SAML and SCIM, one real ticket at a time.",
-             parts=[[cap(s[1]), s[2], len(s[3])] for s in SECTIONS], links=[])]
+# The six OIDC topics: the name on the page, and planned videos the lab repo's list does not have yet (title, skills).
+OIDC = {
+    "1-signing-in": ("Sign-In With OIDC And PKCE", [
+        ("A new app needs sign-in: OIDC or SAML?", "Choosing a protocol, app onboarding"),
+        ("An app still uses an old way to sign in", "Moving from the implicit flow to code and PKCE")]),
+    "2-who-gets-in": ("App Access: Assignment, Guests And App Roles", [
+        ("A manager's groups are missing from the token", "Group claims and their limits")]),
+    "3-apps-calling-apis": ("API Access With OAuth 2.0: 401 And 403 Errors", [
+        ("An AI agent asks for access", "Least privilege, sponsors, non-human identity")]),
+    "4-secrets-and-certificates": ("Secrets, Certificates And Sign-In With No Secret", [
+        ("A GitHub job can't sign in to Entra", "Workload identity federation")]),
+    "5-consent-and-stolen-tokens": ("Phishing, Consent And Stolen Tokens", [
+        ("A caller asks a nurse to type in a code", "Device code phishing, Conditional Access"),
+        ("Signed out, but still signed in", "Sessions, refresh tokens, sign-out")]),
+    "6-saml-okta-and-scim": ("SAML, Okta Federation And SCIM", []),
+}
+assert [s[0] for s in SECTIONS] == list(OIDC)
+rows, planned = [], 0
+for slug, _, line, videos, where in SECTIONS:
+    name, extra = OIDC[slug]
+    parts = [[v[1], v[2]] for v in videos] + [list(x) for x in extra]
+    planned += len(parts)
+    rows.append(dict(id="oidc-" + slug, group="OIDC And OAuth 2.0", title=name, length="Filming next",
+                     text=line, parts=parts, links=[[label, BLOB + path] for label, path in where]))
 for c in CHAPTERS:
     if c["length"]:
         assert os.path.exists(os.path.join(here, "videos", c["clip"] + ".mp4")), c["clip"]
@@ -35,6 +56,6 @@ for c in CHAPTERS:
                          text=SHORT.get(c["n"], c["line"]), clip=c["clip"], links=links(c)))
 mins = round(sum(int(r["length"].split(":")[0]) * 60 + int(r["length"].split(":")[1]) for r in rows if "clip" in r) / 60)
 t = open(os.path.join(here, "build", "template.html"), encoding="utf-8").read()
-t = t.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")).replace("{{COUNT}}", str(len(rows) - 1)).replace("{{MINS}}", str(mins))
+t = t.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")).replace("{{COUNT}}", str(sum("clip" in r for r in rows))).replace("{{MINS}}", str(mins))
 open(os.path.join(here, "index.html"), "w", encoding="utf-8", newline="\n").write(t)
-print(len(rows) - 1, "videos,", mins, "minutes, OIDC videos planned:", sum(len(s[3]) for s in SECTIONS))
+print(sum("clip" in r for r in rows), "videos,", mins, "minutes, OIDC videos planned:", planned)

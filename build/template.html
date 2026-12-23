@@ -43,7 +43,7 @@ h3{font-size:14px;color:var(--soft);font-weight:500;margin:0;padding:16px 12px 6
 #list button{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:start;font:inherit;font-weight:500;line-height:1.3;color:inherit;background:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
 #list button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 #list button[aria-current=true]{background:var(--on);color:var(--onink);font-weight:700}
-#list small{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.75}
+#list small{flex:none;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.75}
 :focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
 @media(max-width:940px){main{grid-template-columns:minmax(0,1fr);gap:20px}#list{max-height:none!important}.parts div{grid-template-columns:1fr}}
 @media(max-width:600px){.parts span{display:none}}
@@ -58,8 +58,8 @@ const V=/*DATA*/[],$=i=>document.getElementById(i),G=[...new Set(V.map(v=>v.grou
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
 $('topic').innerHTML='<option value="">All topics</option>'+G.map(g=>`<option>${esc(g)}</option>`).join('');
 let cur;
-const list=()=>{const t=$('topic').value;$('list').innerHTML=G.filter(g=>!t||g===t).map(g=>`<h3>${esc(g)}</h3>`+V.filter(v=>v.group===g).map(v=>`<button data-id="${v.id}" aria-current="${v.id===cur}"><span>${esc(v.id==='oidc'?'Six parts, from sign-in to SCIM':v.title)}</span><small>${v.length}</small></button>`).join('')).join('')};
-const show=(id,play)=>{const v=V.find(x=>x.id===id)||V.find(x=>x.id==='06-the-employee-leaves');cur=v.id;
+const list=()=>{const t=$('topic').value;$('list').innerHTML=G.filter(g=>!t||g===t).map(g=>`<h3>${esc(g)}</h3>`+V.filter(v=>v.group===g).map(v=>`<button data-id="${v.id}" aria-current="${v.id===cur}"><span>${esc(v.title)}</span><small>${v.length}</small></button>`).join('')).join('')};
+const show=(id,play)=>{const v=V.find(x=>x.id===id||id==='oidc'&&x.id.startsWith('oidc-'))||V.find(x=>x.id==='06-the-employee-leaves');cur=v.id;
 $('stage').innerHTML=v.clip?`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover" id="cover"><b>${esc(v.title)}</b><span><i></i>Play, ${v.length}</span></button>`:`<div class="parts">${v.parts.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div>`;
 $('title').textContent=v.title;$('text').textContent=v.text;
 $('links').innerHTML=v.links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('');
