@@ -4,7 +4,7 @@ The green squares come from build/activity.json, which is made from the closed d
 To open a lesson, give it: "clip" (file name in videos/, no extension), "length" ("6:10"), and four lines:
 "asked", "found", "did", "proof". Optional "code": a folder in this repo. Without a clip a lesson can't be clicked.
 A lesson with a "story" opens without a video too: it shows a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), and the story. The list on the right counts the tickets I closed on that topic.
-Each chapter also has "why" and "tools" (shown under the video).
+Each chapter also has "why" and "tools" (shown on its first topic only).
 """
 import datetime as dt, html, io, json, os
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

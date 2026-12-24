@@ -10,7 +10,7 @@
         {
           "title": "New Hire",
           "line": "HR adds a person, and their accounts get made.",
-          "story": "A new nurse starts Monday. HR types her record once, and her accounts have to be there when she walks in.",
+          "story": "A new nurse starts Monday. Her accounts have to be there when she walks in.",
           "hook": [
             "She starts Monday.",
             "Is anything ready?"

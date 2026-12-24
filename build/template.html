@@ -20,7 +20,7 @@ header p{margin:0;color:var(--soft);max-width:62ch}
 header nav{display:flex;gap:20px}
 a{color:inherit;text-underline-offset:3px}
 header nav a{font-weight:700;padding:10px 0}
-main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;grid-template-rows:auto 1fr;align-items:start}aside{grid-area:1/2/span 2}
+main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}
 .stage{background:#0b0b0b;color:#f3f2ee;border-radius:10px;overflow:hidden;aspect-ratio:1920/1278;position:relative}
 .stage video{width:100%;height:100%;display:block}
 .cover{position:absolute;inset:0;width:100%;border:0;cursor:pointer;color:#0e1a13;font:inherit;text-align:start;display:grid;align-content:end;gap:14px;padding:clamp(18px,3.5vw,44px);background:#b8f0cf}
@@ -35,8 +35,7 @@ h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:
 #four{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0 0 12px;max-width:72ch}#four dt{font-weight:700}#four dd{margin:0}
 #links{display:flex;flex-wrap:wrap;gap:4px 22px}
 #links a{padding:10px 0;font-weight:700}
-#about{border-top:1px solid var(--line);padding-top:18px}
-#about h2{margin:0 0 6px;font-size:20px}#about p{margin:0 0 10px;max-width:66ch}#about p+p{color:var(--soft);margin-bottom:4px}
+#about p{margin:0 0 12px;font-size:17px;max-width:66ch}#about p+p{font-size:16px;color:var(--soft)}
 #links button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:start}
 details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
 summary{display:grid;grid-template-columns:22px minmax(0,1fr) 12px;gap:8px;align-items:center;min-height:44px;padding:8px 6px;font-weight:700;line-height:1.25;cursor:pointer;list-style:none}
@@ -59,13 +58,13 @@ rect[data-d]{cursor:pointer}rect[data-d]:hover,rect[data-d]:focus{outline:2px so
 #tip{position:absolute;width:max-content;max-width:min(360px,100%);background:var(--on);color:var(--onink);border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.35;pointer-events:none;z-index:1}
 #tip b{display:block}#tip span{display:block;margin-top:6px;font-weight:700}#tip ul{margin:2px 0 0;padding-left:16px}
 :focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
-@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:20px}aside{grid-area:auto}#four{grid-template-columns:1fr;gap:0}#four dd{margin-bottom:10px}}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);gap:20px}#four{grid-template-columns:1fr;gap:0}#four dd{margin-bottom:10px}}
 </style></head><body><div class="wrap">
 <header><div><h1>Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding</h1>
 <p>See what happens to someone's access when they're hired, change jobs or leave. It's a working lab for a made-up hospital. I'm filming a video for each topic, and none are up yet.</p></div>
 <nav><a href="https://github.com/ChromeData/Enterprise-IAM-Platform-Hire-To-Offboarding">Code on GitHub</a></nav></header>
-<main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><dl id="four"></dl><div id="links"></div></section>
-<aside aria-label="Chapters" id="list"></aside><section id="about"></section></main>
+<main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><div id="about"></div><dl id="four"></dl><div id="links"></div></section>
+<aside aria-label="Chapters" id="list"></aside></main>
 <section id="activity"><h2><!--COUNT--></h2><p>Each green square is a day I closed tickets in this lab. Pick one to see what I worked on.</p><div class="year" role="group" aria-label="Tickets closed by day"><!--SQUARES--></div><div id="tip" role="status" hidden></div></section></div>
 <script>{
 const V=/*DATA*/[],C=/*CHAPTERS*/[],$=i=>document.getElementById(i),P=V.filter(v=>v.clip||v.story);
@@ -75,14 +74,14 @@ const part=(h,x)=>x?`<h3>${h}</h3>${x}`:'';
 $('list').innerHTML=C.map(c=>{const m=P.filter(v=>v.ch===c.n);
 return `<details name="ch" id="chapter-${c.n}"><summary><span>${c.n}</span><span>${esc(c.title)}</span></summary><div class="in">`+part('Topics',m.map(row).join(''))+`</div></details>`}).join('');
 let cur;
-const show=(id,play)=>{const v=P.find(x=>x.id===id)||P.find(x=>x.four)||P.find(x=>x.id==='1-5'),c=C.find(c=>c.n===v.ch),next=P[P.indexOf(v)+1];cur=v.id;
+const show=(id,play)=>{const v=P.find(x=>x.id===id)||P.find(x=>x.four)||P[0],c=C.find(c=>c.n===v.ch),next=P[P.indexOf(v)+1];cur=v.id;
 const pic=v.thumb?` style="background-image:linear-gradient(90deg,#050706d9,#05070600 62%),url(thumbs/${v.thumb}.jpg)"`:'',words=v.hook?`<b>${esc(v.hook[0])}<em>${esc(v.hook[1])}</em></b>`:`<b>${esc(v.title)}</b>`;
 $('stage').innerHTML=!v.clip?`<div class="cover pic"${pic}>${words}<span>${v.length}</span></div>`:`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover${v.thumb?' pic':''}"${pic} id="cover">${words}<span><i></i>Play, ${v.length}</span></button>`;
 $('title').textContent=v.title;$('text').textContent=v.story||v.text;
 $('four').innerHTML=(v.four||[]).map((x,i)=>`<dt>${['What They Asked','What I Found','What I Did','How I Know It Worked'][i]}</dt><dd>${esc(x)}</dd>`).join('');
 $('links').innerHTML=(v.code?`<a href="${esc(v.code)}">See The Code</a>`:'')+(next?`<button data-id="${next.id}">Next: ${esc(next.title)}</button>`:'');
-const soon=V.filter(x=>x.ch===c.n&&!x.clip&&!x.story);
-$('about').innerHTML=`<h2>Chapter ${c.n}: ${esc(c.title)}</h2><p>${esc(c.why)}</p><p><b>Works with:</b> ${esc(c.tools)}</p>`+(soon.length?`<p><b>${soon[0].length==='Filming next'?'Filming next, with voice':'Coming later, with voice'}:</b> ${soon.map(x=>esc(x.title)).join(' · ')}</p>`:'');
+// the chapter's own words show once, on its first topic
+$('about').innerHTML=P.find(x=>x.ch===c.n)===v?`<p>${esc(c.why)}</p><p>Works with ${esc(c.tools)}</p>`:'';
 $('chapter-'+v.ch).open=true;
 document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===cur));
 const m=$('stage').firstChild,go=()=>{$('cover').remove();m.controls=true;m.play().catch(()=>{});m.focus({preventScroll:true})};
