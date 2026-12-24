@@ -55,7 +55,7 @@ locals {
   okta_org_domain = "${var.okta_org_name}.${var.okta_base_url}"
 
   # The callback Okta documents for an OIDC IdP: the one redirect URI on the
-  # Entra app (modules/apps okta.tf). The README's cross-check compares the
+  # Entra app (modules/apps okta.tf). The setup notes's cross-check compares the
   # two outputs.
   okta_callback_uri = "https://${local.okta_org_domain}/oauth2/v1/authorize/callback"
 

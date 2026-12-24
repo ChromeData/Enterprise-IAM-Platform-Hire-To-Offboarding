@@ -3,7 +3,7 @@
 # retention and state, versioning, shared key off, no anonymous access, the
 # irreversible-lock guard, the firewall format, the always-on access logs and
 # the writers' no-delete ABAC condition.
-# Run offline with HashiCorp Terraform (not tofu - see lab/terraform/README.md):
+# Run offline with HashiCorp Terraform (not tofu - see lab/terraform/setup notes):
 #   terraform init -backend=false && terraform test
 
 mock_provider "azurerm" {

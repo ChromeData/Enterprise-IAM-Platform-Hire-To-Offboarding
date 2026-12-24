@@ -15,7 +15,7 @@
 #   * an AUTHENTICATION POLICY for the clinical apps ("Clinic clinical
 #     apps"): clinic staff need two factors and re-authenticate after 8
 #     hours (one shift); anyone else is DENIED by the policy's catch-all.
-#     Entra's MFA counts as the two factors (the IdP's trustClaims, README
+#     Entra's MFA counts as the two factors (the IdP's trustClaims, setup notes
 #     "Trust the Entra MFA"), so a clinic user is not asked twice;
 #   * a GROUP RULE for billing (Clinic-Billing by department), the shape most
 #     Okta estates use for role-based assignment;

@@ -21,7 +21,7 @@
 #        no answer = access removed.
 #
 # The guest account is created by entitlement management on first approval
-# and - with the tenant lifecycle setting in README.md applied - blocked and
+# and - with the tenant lifecycle setting in setup notes applied - blocked and
 # then deleted when its last assignment ends. So the guest lifecycle is
 # joiner (request) -> mover (extension, re-approved) -> leaver (expiry or
 # review), with no manual invite anywhere.
@@ -31,7 +31,7 @@
 #   * no entitlementManagementSettings resource (external user lifecycle).
 # Both are rendered as Graph request bodies (output b2b_post_apply) for
 # lab/scripts/powershell/post-apply/New-B2BConnectedOrganization.ps1 (spec in
-# README.md). The policy below works before the connected org exists: with
+# setup notes). The policy below works before the connected org exists: with
 # AllConfiguredConnectedOrganizationSubjects it simply has no eligible
 # requestors until one is "configured".
 #

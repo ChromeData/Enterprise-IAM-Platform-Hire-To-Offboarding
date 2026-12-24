@@ -54,7 +54,7 @@
 # admin account's credentials and activate on its behalf. It also answers
 # AWS's own warning about group assignments in the management account
 # ("whoever controls the group controls the account", lab/terraform/aws
-# README): control of this group is Tier 0 in Entra.
+# setup notes): control of this group is Tier 0 in Entra.
 #
 # WHY NO APPROVAL BY DEFAULT (aws_admin_require_approval = false): the lab
 # has one human admin, and PIM never lets a requester approve their own

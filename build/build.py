@@ -1,4 +1,4 @@
-"""Builds index.html, README.md and each chapter's README from build/chapters.json. Usage: python build/build.py
+"""Builds index.html and README.md from build/chapters.json. Usage: python build/build.py
 
 To open a lesson, give it: "clip" (file name in videos/, no extension), "length" ("6:10"), and four lines:
 "asked", "found", "did", "proof". Optional "code": a folder in this repo. Without a clip a lesson can't be clicked.
@@ -31,31 +31,22 @@ for v in d["first_run"]:
     rows.append(dict(v, group="First Run, No Voice (Being Refilmed)"))
 n = sum(len(c["lessons"]) for c in d["chapters"])
 t = read("build", "template.html").replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False).replace("</", "<\\/"))
-write(t.replace("{{CHAPTERS}}", str(len(d["chapters"]))).replace("{{LESSONS}}", str(n)), "index.html")
-table = "| Chapter | Lessons | Status |\n|---|---|---|\n"
+write(t, "index.html")
 for c in d["chapters"]:
-    folder = f"chapters/{c['n']}-{c['slug']}"
-    done = sum(bool(l.get("clip")) for l in c["lessons"])
-    name = f"{c['n']}. {c['title']}"
-    title = f"[{name}]({folder}/README.md)" if c["code"] else name
-    status = f"{done} of {len(c['lessons'])} filmed" if done else "Filming next" if c["first"] else "Coming soon"
-    table += f"| {title} | {' · '.join(l['title'] for l in c['lessons'])} | {status} |\n"
-    if c["code"]:
-        write(f"# {name}\n\n{c['line']}\n\n[Watch the videos]({SITE}) · [All chapters](../../README.md)\n\n## Lessons\n\n"
-              + "".join(f"{i}. **{l['title']}.** {l['line']}\n" for i, l in enumerate(c["lessons"], 1))
-              + "\n## Code\n\n" + "".join(f"- [{k['title']}]({k['folder']})\n" for k in c["code"])
-              + "\nMore code is added as each video goes up.\n", folder, "README.md")
-        for k in c["code"]:
-            assert os.path.isdir(at(folder, k["folder"])), k
+    for k in c["code"]:
+        assert os.path.isdir(at("chapters", f"{c['n']}-{c['slug']}", k["folder"])), k
 write(f"""# {NAME}
 
-Built with Terraform on Microsoft Entra ID. HR adds or ends an employee, and access updates across Active Directory, Entra, AWS and ServiceNow with no ticket. The company is a made-up hospital.
+[![What happens to your access when you're hired, change jobs or leave? Watch the videos.](player.png)]({SITE})
 
-[![Watch the videos](player.png)]({SITE})
+## [▶ Watch the videos]({SITE})
 
-**[Watch the videos]({SITE})**
+This is a working identity lab for a made-up hospital. Each video is one job from start to finish, like giving a new hire access or lending someone admin rights for a limited time.
 
-I'm refilming every video, talking through each piece of work as I do it. I built the platform with an AI coding assistant, and I made the design decisions.
+**What's covered:** {", ".join(c["title"].replace(": ", " (", 1) + ")" if ": " in c["title"] else c["title"].replace("Joiner, Mover, Leaver", "Joiner-Mover-Leaver") for c in d["chapters"])}.
 
-{table}""", "README.md")
+**What it runs on:** Microsoft Entra ID, Active Directory, AWS, Okta, ServiceNow and Terraform.
+
+The videos up now have no voice. I'm refilming them and talking through the work as I do it. I built the lab with an AI coding assistant, and I made the design decisions. The code is in [chapters](chapters).
+""", "README.md")
 print(len(d["chapters"]), "chapters,", n, "lessons,", sum("four" in r for r in rows), "open")

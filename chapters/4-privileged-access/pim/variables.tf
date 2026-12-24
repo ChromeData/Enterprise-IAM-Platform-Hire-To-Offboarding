@@ -702,7 +702,7 @@ variable "enable_pim_azure_resources" {
     approval activation policy (approvers: PIM-Approvers-Tier0). Needs
     azure_pim_scope_id, Entra ID P2 for the eligible people, and Owner /
     User Access Administrator for whoever applies it (the CI APPLY identity
-    lacks roleEligibilityScheduleRequests write - see README.md).
+    lacks roleEligibilityScheduleRequests write - see setup notes).
   EOT
   default     = false
 }

@@ -515,7 +515,7 @@ variable "enable_b2b_governance" {
     "Affiliated Physicians" guest package (connected-org requestors, sponsor
     approval, 90-day expiry, monthly sponsor review). Needs Entra ID
     Governance. Leave false until the Governance trial runs; then run the
-    connected-organization post-apply step (README.md) or the policy has no
+    connected-organization post-apply step (setup notes) or the policy has no
     eligible requestors. Switching it back off destroys the package and
     catalog, so guests lose access at once (verify: whether the service
     refuses to delete a package that still has assignments).

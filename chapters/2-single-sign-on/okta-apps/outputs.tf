@@ -1,7 +1,7 @@
 # =============================================================================
 # okta :: outputs.tf
 # -----------------------------------------------------------------------------
-# Identifiers only, never the secret. They feed the README's apply-order
+# Identifiers only, never the secret. They feed the setup notes's apply-order
 # cross-check (the callback on both sides), its verify list and the evidence
 # pack: WHICH rule routes WHICH domain to WHICH IdP, as code rather than a
 # console screenshot.
@@ -13,7 +13,7 @@ output "okta_org_domain" {
 }
 
 output "okta_callback_uri" {
-  description = "The authorize callback Okta uses for its OIDC IdP. Must equal envs/dev output okta_idp_redirect_uri (the cross-check in the README)."
+  description = "The authorize callback Okta uses for its OIDC IdP. Must equal envs/dev output okta_idp_redirect_uri (the cross-check in the setup notes)."
   value       = local.okta_callback_uri
 }
 

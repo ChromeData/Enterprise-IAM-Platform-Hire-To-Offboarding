@@ -37,7 +37,7 @@
 # Rather than hide that gap, Terraform renders the exact Microsoft Graph v1.0
 # request bodies from real object ids (output access_review_definitions), and
 # lab/scripts/powershell/post-apply/New-AccessReviewDefinitions.ps1 (spec in
-# this module's README.md) POSTs any that do not exist yet, matched by
+# this module's setup notes) POSTs any that do not exist yet, matched by
 # displayName. The definition stays code-reviewed in this file; only the HTTP
 # call is outside Terraform.
 #

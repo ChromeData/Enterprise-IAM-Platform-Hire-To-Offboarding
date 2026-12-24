@@ -173,7 +173,7 @@ output "b2b_sponsor_group_object_id" {
 }
 
 # Everything the provider cannot create, as ready-to-POST Graph bodies.
-# Consumed by post-apply/New-B2BConnectedOrganization.ps1 (README.md).
+# Consumed by post-apply/New-B2BConnectedOrganization.ps1 (setup notes).
 output "b2b_post_apply" {
   description = "Inputs for the B2B post-apply step: connectedOrganization body (state configured), internal sponsor group, and the tenant external-user lifecycle settings body. null when enable_b2b_governance = false."
   value = local.b2b_enabled ? {

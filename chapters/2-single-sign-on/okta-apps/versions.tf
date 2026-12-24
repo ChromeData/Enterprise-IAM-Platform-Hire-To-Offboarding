@@ -5,7 +5,7 @@
 # (lab/docs/okta-migration-runbook.md Phase 1, ADR 0022). The target is an
 # Okta Integrator Free org: the real product on its free plan, standing in
 # for the acquired clinic's enterprise Okta tenant (lab/docs/STAND-INS.md).
-# See README.md for why it is NOT part of envs/dev or the pipeline.
+# See setup notes for why it is NOT part of envs/dev or the pipeline.
 #
 # PROVIDER: okta/okta 4.x. Validated and mock-tested against 4.20.0 (the
 # version the committed lock file pins; current on the Terraform registry on
@@ -23,7 +23,7 @@
 # secret in a browser session while typing it into the Okta console. Never
 # copy the state anywhere a second person or CI can read it; [prod] uses a
 # remote backend with encryption at rest and access limited to the IdP
-# owners (README "Production option").
+# owners (setup notes "Production option").
 # =============================================================================
 
 terraform {

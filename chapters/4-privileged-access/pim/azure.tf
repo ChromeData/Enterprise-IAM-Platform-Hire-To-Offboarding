@@ -25,7 +25,7 @@
 # STANDING ACCESS THAT REMAINS (say so, do not hide it): the CI APPLY
 # identity (Contributor, envs/bootstrap) and whichever human account
 # bootstrapped the subscription (usually Owner). The tenant-time step in
-# README.md converts that human Owner to an eligible assignment once this
+# setup notes converts that human Owner to an eligible assignment once this
 # path is proven, so humans reach RG write only through an activation.
 #
 # PROVIDER NOTES (azurerm 4.81, verified against the provider source):
@@ -58,7 +58,7 @@
 # the RG - Owner or User Access Administrator. The CI APPLY identity holds
 # Contributor + an ABAC-constrained RBAC Administrator, which has neither
 # (verify:), so the first apply of this flag is a human apply or needs an
-# envs/bootstrap grant (README.md in this module).
+# envs/bootstrap grant (setup notes in this module).
 #
 # LICENSING: Entra ID P2 for each eligible person (M365 E5 trial).
 # =============================================================================

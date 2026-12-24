@@ -7,7 +7,7 @@
 # There are NO credentials in this file and there never should be:
 #   * the Okta API token is OKTA_API_TOKEN in your shell (providers.tf);
 #   * the Entra client secret is TF_VAR_entra_client_secret, exported for
-#     the one apply that turns enable_entra_federation on (README).
+#     the one apply that turns enable_entra_federation on (setup notes).
 # =============================================================================
 
 # ---- The org -----------------------------------------------------------------

@@ -110,7 +110,7 @@ variable "enable_entra_federation" {
     entra_tenant_id, entra_client_id (envs/dev outputs okta_idp_client_id /
     okta_idp_endpoints, from the Entra app in modules/apps okta.tf) and
     entra_client_secret (TF_VAR_, at apply time). Off by default: the first
-    apply builds only the clinic's estate; the second turns this on (README
+    apply builds only the clinic's estate; the second turns this on (setup notes
     "Apply order").
   EOT
   default     = false
@@ -181,7 +181,7 @@ variable "routing_rule_active" {
     THE ROLLBACK (runbook Phase 1): false sets the routing rule INACTIVE, so
     clinic users fall back to Okta passwords on the next sign-in while the
     IdP stays configured. A check warns on every plan while it is false.
-    Default true. Rehearsed in the Phase 1 validate step (README).
+    Default true. Rehearsed in the Phase 1 validate step (setup notes).
   EOT
   default     = true
 }

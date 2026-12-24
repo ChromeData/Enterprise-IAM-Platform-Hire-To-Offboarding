@@ -6,7 +6,7 @@
 //   node lab/terraform/okta/trust-claims.mjs             # set it, read it back
 //   node lab/terraform/okta/trust-claims.mjs --off       # turn it off again
 //
-// POST-APPLY STEP of this root (README "Trust the Entra MFA"): sets the Entra
+// POST-APPLY STEP of this root (setup notes "Trust the Entra MFA"): sets the Entra
 // IdP's policy.trustClaims = true. With it, Okta reads the `amr` claim in the
 // IdP's ID token and counts those factors toward its own sign-on policies, so
 // a clinic user who passed Entra's MFA (CA001) is not asked for an Okta factor
