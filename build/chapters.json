@@ -1,8 +1,8 @@
 {
  "start": {
   "title": "Start Here: What The Lab Is",
-  "story": "She quit. Every account she had needs to be off, and somebody has to prove it. That's the kind of problem this whole platform is built for.",
-  "show": "I walk through the platform and what each tool does, then shut off one leaver everywhere: Active Directory in 7 seconds, Entra ID in under 3 minutes, AWS in 9.",
+  "story": "Who I am, every tool in the platform, and why each one is there.",
+  "show": "I start at the HR record and follow it through each tool: what it does, and what it connects to.",
   "hook": [
    "She quit.",
    "Still has access?"
@@ -27,7 +27,9 @@
       "Is anything ready?"
      ],
      "thumb": "1-1",
-     "show": "I turn one HR record into an Active Directory account, a cloud account and the right groups before her first day."
+     "show": "I turn one HR record into an Active Directory account, a cloud account and the right groups before her first day.",
+     "link": "new-hire",
+     "label": "New hire"
     },
     {
      "title": "Access On Day One",
@@ -38,7 +40,9 @@
       "Where are his apps?"
      ],
      "thumb": "1-2",
-     "show": "I trace why his apps never arrived, from his HR details to the group rule to the access package."
+     "show": "I trace why his apps never arrived, from his HR details to the group rule to the access package.",
+     "link": "day-one-access",
+     "label": "Day one access"
     },
     {
      "title": "Request More Access",
@@ -49,7 +53,9 @@
       "Who says yes?"
      ],
      "thumb": "1-3",
-     "show": "She asks, her manager approves, and Entra takes the access back on the end date."
+     "show": "She asks, her manager approves, and Entra takes the access back on the end date.",
+     "link": "access-request",
+     "label": "Access requests"
     },
     {
      "title": "Job Change",
@@ -60,7 +66,9 @@
       "What did he keep?"
      ],
      "thumb": "1-4",
-     "show": "I move someone from the ICU to Billing, and prove the ICU access is gone."
+     "show": "I move someone from the ICU to Billing, and prove the ICU access is gone.",
+     "link": "job-change",
+     "label": "Job change"
     },
     {
      "title": "Leaver",
@@ -71,7 +79,9 @@
       "Still has access?"
      ],
      "thumb": "1-5",
-     "show": "I shut off every account, end every open session, and time how long it takes."
+     "show": "I shut off every account, end every open session, and time how long it takes.",
+     "link": "leaver",
+     "label": "Leaver"
     }
    ],
    "code": [
@@ -82,7 +92,8 @@
    ],
    "why": "HR makes one change, and the accounts, apps and sign-outs follow. When this breaks, a new nurse can't work, or someone who left can still get in.",
    "tools": "Entra ID, Active Directory, ServiceNow, AWS, PowerShell",
-   "github": "accounts, apps and sign-outs that follow one HR record"
+   "github": "accounts, apps and sign-outs that follow one HR record",
+   "link": "jml"
   },
   {
    "n": 2,
@@ -100,7 +111,9 @@
       "Now nobody can sign in."
      ],
      "thumb": "2-1",
-     "show": "I register an app, set its redirect URI, and use the error code to find what broke."
+     "show": "I register an app, set its redirect URI, and use the error code to find what broke.",
+     "link": "oidc",
+     "label": "OIDC and PKCE"
     },
     {
      "title": "Who Gets Into An App",
@@ -111,7 +124,9 @@
       "Why can't she get in?"
      ],
      "thumb": "2-2",
-     "show": "I control who gets in with assignment, app roles and group claims, then prove who was stopped."
+     "show": "I control who gets in with assignment, app roles and group claims, then prove who was stopped.",
+     "link": "app-access",
+     "label": "App roles and group claims"
     },
     {
      "title": "API Access With OAuth 2.0",
@@ -122,7 +137,9 @@
       "So who's asking?"
      ],
      "thumb": "2-3",
-     "show": "I follow a client credentials token from the app to the API, and check its audience and its role."
+     "show": "I follow a client credentials token from the app to the API, and check its audience and its role.",
+     "link": "oauth",
+     "label": "OAuth 2.0 API access"
     },
     {
      "title": "Secrets And Certificates",
@@ -133,7 +150,9 @@
       "Who noticed?"
      ],
      "thumb": "2-4",
-     "show": "I find what expires, swap the certificate with no downtime, and replace a stored secret with a federated credential."
+     "show": "I find what expires, swap the certificate with no downtime, and replace a stored secret with a federated credential.",
+     "link": "certificates",
+     "label": "Secrets and certificates"
     },
     {
      "title": "Phishing, Consent And Stolen Tokens",
@@ -144,7 +163,9 @@
       "Who did she let in?"
      ],
      "thumb": "2-5",
-     "show": "I read what an app is really asking for, remove the consent, and cut off the stolen tokens."
+     "show": "I read what an app is really asking for, remove the consent, and cut off the stolen tokens.",
+     "link": "consent-phishing",
+     "label": "Consent phishing"
     },
     {
      "title": "SAML, Okta And SCIM",
@@ -155,7 +176,9 @@
       "Why won't it connect?"
      ],
      "thumb": "2-6",
-     "show": "I fix a SAML sign-in from its error, and let SCIM create and remove the accounts."
+     "show": "I fix a SAML sign-in from its error, and let SCIM create and remove the accounts.",
+     "link": "saml-scim",
+     "label": "SAML and SCIM"
     },
     {
      "title": "Move An App From Okta To Entra",
@@ -166,7 +189,9 @@
       "What if it breaks?"
      ],
      "thumb": "2-7",
-     "show": "I run both sign-ins side by side, move the app, and keep a way back."
+     "show": "I run both sign-ins side by side, move the app, and keep a way back.",
+     "link": "okta-to-entra",
+     "label": "Okta to Entra migration"
     }
    ],
    "code": [
@@ -189,7 +214,8 @@
    ],
    "why": "One sign-in is easier for staff, and it's one place to shut off. When it fails, the error says where to look: the app, the person or the token.",
    "tools": "Entra ID, Okta, AWS, Grafana, Docker",
-   "github": "one work account for every app: OIDC with PKCE, OAuth 2.0 tokens, SAML, SCIM, and moving an app from Okta"
+   "github": "one work account for every app: OIDC with PKCE, OAuth 2.0 tokens, SAML, SCIM, and moving an app from Okta",
+   "link": "sso"
   },
   {
    "n": 3,
@@ -207,7 +233,9 @@
       "Right person?"
      ],
      "thumb": "3-1",
-     "show": "I write a Conditional Access policy, test it in report-only, then turn on passkeys."
+     "show": "I write a Conditional Access policy, test it in report-only, then turn on passkeys.",
+     "link": "conditional-access",
+     "label": "Conditional Access and passkeys"
     },
     {
      "title": "Account Recovery",
@@ -218,7 +246,9 @@
       "Is it really him?"
      ],
      "thumb": "3-2",
-     "show": "I check who's really calling, then give a Temporary Access Pass that runs out."
+     "show": "I check who's really calling, then give a Temporary Access Pass that runs out.",
+     "link": "account-recovery",
+     "label": "Account recovery"
     },
     {
      "title": "Device Health",
@@ -229,13 +259,16 @@
       "Is her laptop?"
      ],
      "thumb": "3-3",
-     "show": "I use Intune to say which laptops are healthy, and Conditional Access to stop the rest."
+     "show": "I use Intune to say which laptops are healthy, and Conditional Access to stop the rest.",
+     "link": "device-compliance",
+     "label": "Intune device compliance"
     }
    ],
    "code": [],
    "why": "A stolen password shouldn't be enough to get in. These rules ask for more when they should, without locking out a nurse in the middle of a shift.",
    "tools": "Entra ID, Intune",
-   "github": "Conditional Access policies, passkeys, account recovery and device health"
+   "github": "Conditional Access policies, passkeys, account recovery and device health",
+   "link": "mfa"
   },
   {
    "n": 4,
@@ -253,7 +286,9 @@
       "Then what?"
      ],
      "thumb": "4-1",
-     "show": "I replace standing admin rights with PIM: a reason, an approval, a time limit and a log."
+     "show": "I replace standing admin rights with PIM: a reason, an approval, a time limit and a log.",
+     "link": "pim",
+     "label": "PIM"
     },
     {
      "title": "Break-Glass Accounts",
@@ -264,7 +299,9 @@
       "Who has the key?"
      ],
      "thumb": "4-2",
-     "show": "I test the emergency account, and prove the alert goes off when it's used."
+     "show": "I test the emergency account, and prove the alert goes off when it's used.",
+     "link": "break-glass",
+     "label": "Break-glass accounts"
     },
     {
      "title": "Password Vault And Recorded Sessions",
@@ -276,7 +313,9 @@
       "That's the point."
      ],
      "thumb": "4-3",
-     "show": "I check out an admin account from Delinea and HashiCorp Vault, use it, and change the password after."
+     "show": "I check out an admin account from Delinea and HashiCorp Vault, use it, and change the password after.",
+     "link": "password-vault",
+     "label": "Delinea and HashiCorp Vault"
     },
     {
      "title": "Admin Access In AWS And Azure",
@@ -288,7 +327,9 @@
       "One hour."
      ],
      "thumb": "4-4",
-     "show": "I give an engineer one server, for one hour, with no standing key."
+     "show": "I give an engineer one server, for one hour, with no standing key.",
+     "link": "cloud-admin",
+     "label": "AWS and Azure admin access"
     },
     {
      "title": "Protect Active Directory",
@@ -300,7 +341,9 @@
       "Lose them all?"
      ],
      "thumb": "4-5",
-     "show": "I tier the admin accounts, and find the service accounts an attacker would go for first."
+     "show": "I tier the admin accounts, and find the service accounts an attacker would go for first.",
+     "link": "active-directory",
+     "label": "Active Directory tiering"
     }
    ],
    "code": [
@@ -311,7 +354,8 @@
    ],
    "why": "An admin can change almost anything, so nobody should hold that power all day. It's asked for, approved, timed and written down.",
    "tools": "Entra PIM, Delinea Secret Server, HashiCorp Vault, Active Directory, AWS, Azure",
-   "github": "admin rights that expire, break-glass accounts, and vaulted admin passwords"
+   "github": "admin rights that expire, break-glass accounts, and vaulted admin passwords",
+   "link": "pam"
   },
   {
    "n": 5,
@@ -329,7 +373,9 @@
       "Then who ends it?"
      ],
      "thumb": "5-1",
-     "show": "I build an access package with an approver, an end date and a rule against risky combinations."
+     "show": "I build an access package with an approver, an end date and a rule against risky combinations.",
+     "link": "access-packages",
+     "label": "Access packages"
     },
     {
      "title": "Access Reviews And Conflicts",
@@ -340,7 +386,9 @@
       "Two keys too many?"
      ],
      "thumb": "5-2",
-     "show": "I run an access review, catch a separation of duties conflict, and remove what isn't needed."
+     "show": "I run an access review, catch a separation of duties conflict, and remove what isn't needed.",
+     "link": "access-reviews",
+     "label": "Access reviews and separation of duties"
     },
     {
      "title": "Guests And Partners",
@@ -351,7 +399,9 @@
       "Should he get in?"
      ],
      "thumb": "5-3",
-     "show": "I invite a guest with a sponsor, limit what they can reach, and end it on a date."
+     "show": "I invite a guest with a sponsor, limit what they can reach, and end it on a date.",
+     "link": "guests",
+     "label": "Guest access"
     },
     {
      "title": "Service Accounts And AI Agents",
@@ -362,7 +412,9 @@
       "Who answers for it?"
      ],
      "thumb": "5-4",
-     "show": "I find the accounts nobody owns, give each one an owner, and cut what it doesn't need."
+     "show": "I find the accounts nobody owns, give each one an owner, and cut what it doesn't need.",
+     "link": "service-accounts",
+     "label": "Service accounts and AI agents"
     },
     {
      "title": "Audit Evidence",
@@ -373,7 +425,9 @@
       "Can you prove it?"
      ],
      "thumb": "5-5",
-     "show": "I answer an auditor with exported records that show who checked, what they decided and when."
+     "show": "I answer an auditor with exported records that show who checked, what they decided and when.",
+     "link": "audit-evidence",
+     "label": "Audit evidence"
     }
    ],
    "code": [
@@ -384,7 +438,8 @@
    ],
    "why": "Access piles up over the years. This is how you check who still needs it, stop risky combinations, and have the answer ready for an auditor.",
    "tools": "Entra ID Governance, ServiceNow",
-   "github": "access packages, access reviews, separation of duties, guests, service accounts and audit evidence"
+   "github": "access packages, access reviews, separation of duties, guests, service accounts and audit evidence",
+   "link": "governance"
   },
   {
    "n": 6,
@@ -402,7 +457,9 @@
       "Was it her?"
      ],
      "thumb": "6-1",
-     "show": "I read the sign-in in Sentinel and Splunk, and decide whether it was really them."
+     "show": "I read the sign-in in Sentinel and Splunk, and decide whether it was really them.",
+     "link": "risky-sign-in",
+     "label": "Risky sign-ins in Sentinel and Splunk"
     },
     {
      "title": "Contain A Stolen Account",
@@ -413,13 +470,16 @@
       "Is he out?"
      ],
      "thumb": "6-2",
-     "show": "I disable the account, end its sessions, and check for every way back in."
+     "show": "I disable the account, end its sessions, and check for every way back in.",
+     "link": "stolen-account",
+     "label": "Stolen account containment"
     }
    ],
    "code": [],
    "why": "Sooner or later somebody gets tricked. The job is to notice fast, find out how far it went, and close every way back in.",
    "tools": "Microsoft Sentinel, Splunk, Entra ID",
-   "github": "investigating a risky sign-in and shutting down a stolen account"
+   "github": "investigating a risky sign-in and shutting down a stolen account",
+   "link": "detection"
   },
   {
    "n": 7,
@@ -437,7 +497,9 @@
       "Who gets in?"
      ],
      "thumb": "7-1",
-     "show": "I change access in a pull request, read the plan, and apply it after approval."
+     "show": "I change access in a pull request, read the plan, and apply it after approval.",
+     "link": "terraform",
+     "label": "Terraform and pull requests"
     },
     {
      "title": "Test The Settings",
@@ -448,13 +510,16 @@
       "What changed?"
      ],
      "thumb": "7-2",
-     "show": "I run a nightly check that finds the setting somebody changed by hand."
+     "show": "I run a nightly check that finds the setting somebody changed by hand.",
+     "link": "config-drift",
+     "label": "Configuration drift"
     }
    ],
    "code": [],
    "why": "A change is written down, checked and approved before it touches anyone's access. If somebody changes a setting by hand, a test catches it.",
    "tools": "Terraform, GitHub Actions",
-   "github": "access changed through a pull request, and a nightly check for changes made by hand"
+   "github": "access changed through a pull request, and a nightly check for changes made by hand",
+   "link": "access-as-code"
   }
  ]
 }

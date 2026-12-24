@@ -1,12 +1,13 @@
-"""Builds index.html and README.md from build/chapters.json. Usage: python build/build.py
+"""Builds docs/ (the site) and README.md from build/chapters.json. Usage: python build/build.py
 The green squares come from build/activity.json, which is made from the closed dates in my ticket system.
 
-To open a lesson, give it: "clip" (file name in videos/, no extension), "length" ("6:10"), and four lines:
+To open a lesson, give it: "clip" (file name in docs/videos/, no extension), "length" ("6:10"), and four lines:
 "asked", "found", "did", "proof". Optional "code": a folder in this repo. Without a clip a lesson can't be clicked.
-A lesson with a "story" and "show" (what the video shows) opens without a video too. The list counts the tickets still to do, from build/todo.json. It has a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), and the story.
+A lesson with a "story" and "show" (what the video shows) opens without a video too. The list counts the tickets still to do, from build/todo.json. It has a thumbnail ("thumb", a .jpg in docs/thumbs/, and "hook", its two lines), and the story.
+Each topic and chapter has a "link": docs/watch/<link>/ opens the site on it, with its own title and picture.
 Each chapter also has "why" and "tools" (shown on its first topic only).
 """
-import datetime as dt, html, io, json, os
+import datetime as dt, html, io, json, os, re, shutil
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 at = lambda *a: os.path.join(here, *a)
 read = lambda *a: io.open(at(*a), encoding="utf-8").read()
@@ -42,15 +43,15 @@ todo = json.loads(read("build", "todo.json"))
 chapters = []
 rows = [dict(d["start"], id="start", ch=0, text="")]  # the opening video. Add "clip" and "length" when it's filmed.
 if d["start"].get("clip"):
-    assert os.path.exists(at("videos", d["start"]["clip"] + ".mp4")) and d["start"]["length"]
+    assert os.path.exists(at("docs", "videos", d["start"]["clip"] + ".mp4")) and d["start"]["length"]
 for c in d["chapters"]:
     for i, l in enumerate(c["lessons"], 1):
-        r = dict(id=f"{c['n']}-{i}", ch=c["n"], title=l["title"], text=l["line"], todo=todo.get(f"{c['n']}-{i}"))
+        r = dict(id=f"{c['n']}-{i}", ch=c["n"], title=l["title"], text=l["line"], link=l["link"], todo=todo.get(f"{c['n']}-{i}"))
         if l.get("story"):
-            assert os.path.exists(at("thumbs", l["thumb"] + ".jpg")), l["thumb"]
+            assert os.path.exists(at("docs", "thumbs", l["thumb"] + ".jpg")), l["thumb"]
             r.update(story=l["story"], show=l["show"], hook=l["hook"], thumb=l["thumb"])
         if l.get("clip"):
-            assert os.path.exists(at("videos", l["clip"] + ".mp4")) and all(l.get(k) for k in ("asked", "found", "did", "proof")), l["title"]
+            assert os.path.exists(at("docs", "videos", l["clip"] + ".mp4")) and all(l.get(k) for k in ("asked", "found", "did", "proof")), l["title"]
             r.update(clip=l["clip"], length=l["length"], four=[l["asked"], l["found"], l["did"], l["proof"]])
             if l.get("code"):
                 assert os.path.isdir(at(l["code"])), l["code"]
@@ -63,32 +64,50 @@ t = read("build", "template.html").replace("/*DATA*/[]", js(rows)).replace("/*CH
 total = sum(map(len, days.values()))
 count = f"{total} tickets closed on {len(days)} days"
 t = t.replace("/*DAYS*/{}", js(days)).replace("<!--SQUARES-->", squares(days, True)).replace("<!--COUNT-->", count)
-write(squares(days, False) + "\n", "activity.svg")
-write(t, "index.html")
+write(squares(days, False) + "\n", "docs", "activity.svg")
+write(t, "docs", "index.html")
+# One address per topic and per chapter, to send with a resume. Same page, opened on that spot.
+def page(link, spot, title, text, thumb):
+    name = html.escape(f"{title} | Michael Williams, IAM And PAM Lab")
+    p = t
+    for a, b in (
+        ('<meta charset="utf-8">', '<meta charset="utf-8"><base href="../../">'),
+        (f"<title>{NAME}</title>", f"<title>{name}</title>"),
+        (f'og:title" content="{NAME}"', f'og:title" content="{name}"'),
+        (f'og:url" content="{SITE}"', f'og:url" content="{SITE}watch/{link}/"'),
+        (f"{SITE}player.jpg", f"{SITE}thumbs/{thumb}.jpg"),
+        ('const START="start"', f'const START="{spot}"')):
+        assert p.count(a) == 1, a
+        p = p.replace(a, b)
+    p = re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', lambda m: m[1] + html.escape(text), p)
+    os.makedirs(at("docs", "watch", link), exist_ok=True)
+    write(p, "docs", "watch", link, "index.html")
+shutil.rmtree(at("docs", "watch"), ignore_errors=True)
+links = [(l["link"], f"{c['n']}-{i}", l["title"], l["show"], l["thumb"]) for c in d["chapters"] for i, l in enumerate(c["lessons"], 1)]
+links += [(c["link"], f"{c['n']}-1", c["title"], c["line"], c["lessons"][0]["thumb"]) for c in d["chapters"]]
+assert len({x[0] for x in links}) == len(links), "two topics share a link"
+for x in links: page(*x)
 for c in d["chapters"]:
     for k in c["code"]:
         assert os.path.isdir(at("chapters", f"{c['n']}-{c['slug']}", k["folder"])), k
-seen = "\n".join(f"- **{c['title']}:** {c['github']}. *{c['tools']}*" for c in d["chapters"])
+seen = "\n\n".join(f"**[{c['title']}]({SITE}watch/{c['link']}/)**<br>\n" + ", ".join(l["label"] for l in c["lessons"]) + f"<br>\n*{c['tools']}*" for c in d["chapters"])
+quick = "\n".join(f'<a href="{SITE}watch/{k}/"><img src="docs/buttons/{k}.png" alt="{v}" height="40"></a>' for k, v in (("oidc", "OIDC"), ("jml", "Joiner, Mover, Leaver"), ("pim", "PIM"), ("break-glass", "Break-Glass"), ("access-reviews", "Access Reviews")))
 code = "\n".join(f"- [{k['title']}](chapters/{c['n']}-{c['slug']}/{k['folder']})" for c in d["chapters"] for k in c["code"])
 write(f"""# {NAME}
 
-[![She quit. Still has access? Watch the lab.](player.jpg)]({SITE})
-
-**[▶ Watch the lab]({SITE})**
-
-**Michael Williams** · Identity And Access Management (IAM) · Privileged Access (PAM) · **Open to remote roles**
-
-**Certified:** SC-300 · Security+ · Network+ · AWS Machine Learning Engineer
-
+**Michael Williams** · Identity And Access Management (IAM) · Privileged Access (PAM) · **Open to remote roles**<br>
+**Certified:** SC-300 · Security+ · Network+ · AWS Machine Learning Engineer<br>
 [LinkedIn](https://www.linkedin.com/in/michael-williams-21938325a) · [michaelladorian@outlook.com](mailto:michaelladorian@outlook.com)
+
+[![She quit. Still has access? Watch the lab.](docs/player.jpg)]({SITE})
+
+{quick}
 
 ## The Lab
 
 I'm Michael. This is a hybrid identity platform I designed for a simulated hospital. The core is **Active Directory** on-site, synced to **Microsoft Entra ID** in the cloud. Everything else connects to that.
 
-It's a video series. Each video takes one ticket: what broke, how I fixed it, and the proof it worked.
-
-## Results From The Lab
+Each video takes one ticket: what broke, how I fixed it, and the proof it worked.
 
 - **A leaver's access, shut off:** Active Directory in 7 seconds, Entra ID in under 3 minutes, AWS in 9 minutes.
 - **Users covered by an enforced MFA policy:** from 0% to 100%.
@@ -105,7 +124,7 @@ It's a video series. Each video takes one ticket: what broke, how I fixed it, an
 
 {count}. [See which ones]({SITE}#activity)
 
-[![{count}](activity.svg)]({SITE}#activity)
+[![{count}](docs/activity.svg)]({SITE}#activity)
 
 ## How I Built It
 
