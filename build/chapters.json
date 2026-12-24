@@ -67,7 +67,7 @@
      "line": "The other ways companies connect their apps."
     },
     {
-     "title": "Move An App From Okta Or AD FS To Entra",
+     "title": "Move An App From Okta To Entra",
      "line": "Test it, switch it, and keep a way back."
     }
    ],
@@ -158,8 +158,8 @@
    "line": "Checking that people should still have what they have, and proving it.",
    "lessons": [
     {
-     "title": "Access Reviews, Requests And Conflicts",
-     "line": "Who asked, who said yes, and who has two jobs they shouldn't."
+     "title": "Access Reviews And Conflicts",
+     "line": "Who should keep their access, and who has two jobs they shouldn't."
     },
     {
      "title": "Guests And Partners",
@@ -189,8 +189,8 @@
    "line": "Catching a bad sign-in, and shutting it down.",
    "lessons": [
     {
-     "title": "Catch It In Sentinel And Splunk",
-     "line": "Alarm rules, and tests that prove they fire."
+     "title": "Investigate A Risky Sign-In",
+     "line": "Was it really them? What to check, and what to do next."
     },
     {
      "title": "Contain A Stolen Account",
