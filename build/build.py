@@ -3,7 +3,7 @@ The green squares come from build/activity.json, which is made from the closed d
 
 To open a lesson, give it: "clip" (file name in videos/, no extension), "length" ("6:10"), and four lines:
 "asked", "found", "did", "proof". Optional "code": a folder in this repo. Without a clip a lesson can't be clicked.
-A lesson with a "story" opens without a video too: it shows a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), the story and the tickets I closed on that topic.
+A lesson with a "story" opens without a video too: it shows a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), and the story. The list on the right counts the tickets I closed on that topic.
 Each chapter also has "why" and "tools" (shown under the video).
 """
 import datetime as dt, html, io, json, os
@@ -72,7 +72,7 @@ write(f"""# {NAME}
 
 [![She quit. Still has access? See the lab.](player.jpg)]({SITE})
 
-A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, Active Directory, AWS, Okta, ServiceNow and **Terraform**. Each topic is a problem the hospital has, and the tickets I closed to fix it.
+A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, Active Directory, AWS, Okta, ServiceNow and **Terraform**. Each topic is a problem the hospital has.
 
 **[See the lab]({SITE})**
 

@@ -33,7 +33,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;grid-templa
 h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:20px 0 6px}
 #text{margin:0 0 12px;font-size:17px;max-width:66ch}
 #four{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0 0 12px;max-width:72ch}#four dt{font-weight:700}#four dd{margin:0}
-#tickets h3{font-size:16px;font-weight:700;color:inherit;margin:18px 0 4px}#tickets ul{list-style:none;margin:0;padding:0;max-width:72ch}#tickets li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}#tickets small{flex:none;font-size:14px;color:var(--soft)}#tickets p{margin:12px 0;color:var(--soft)}
 #links{display:flex;flex-wrap:wrap;gap:4px 22px}
 #links a{padding:10px 0;font-weight:700}
 #about{border-top:1px solid var(--line);padding-top:18px}
@@ -65,7 +64,7 @@ rect[data-d]{cursor:pointer}rect[data-d]:hover,rect[data-d]:focus{outline:2px so
 <header><div><h1>Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding</h1>
 <p>See what happens to someone's access when they're hired, change jobs or leave. It's a working lab for a made-up hospital. I'm filming a video for each topic, and none are up yet.</p></div>
 <nav><a href="https://github.com/ChromeData/Enterprise-IAM-Platform-Hire-To-Offboarding">Code on GitHub</a></nav></header>
-<main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><dl id="four"></dl><div id="tickets"></div><div id="links"></div></section>
+<main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><dl id="four"></dl><div id="links"></div></section>
 <aside aria-label="Chapters" id="list"></aside><section id="about"></section></main>
 <section id="activity"><h2><!--COUNT--></h2><p>Each green square is a day I closed tickets in this lab. Pick one to see what I worked on.</p><div class="year" role="group" aria-label="Tickets closed by day"><!--SQUARES--></div><div id="tip" role="status" hidden></div></section></div>
 <script>{
@@ -80,7 +79,6 @@ const show=(id,play)=>{const v=P.find(x=>x.id===id)||P.find(x=>x.four)||P.find(x
 const pic=v.thumb?` style="background-image:linear-gradient(90deg,#050706d9,#05070600 62%),url(thumbs/${v.thumb}.jpg)"`:'',words=v.hook?`<b>${esc(v.hook[0])}<em>${esc(v.hook[1])}</em></b>`:`<b>${esc(v.title)}</b>`;
 $('stage').innerHTML=!v.clip?`<div class="cover pic"${pic}>${words}<span>${v.length}</span></div>`:`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover${v.thumb?' pic':''}"${pic} id="cover">${words}<span><i></i>Play, ${v.length}</span></button>`;
 $('title').textContent=v.title;$('text').textContent=v.story||v.text;
-$('tickets').innerHTML=v.story&&v.tickets.length?`<h3>Tickets I closed</h3><ul>${v.tickets.map(t=>`<li><span>${esc(t[0])}</span><small>${t[1]}</small></li>`).join('')}</ul>`:'';
 $('four').innerHTML=(v.four||[]).map((x,i)=>`<dt>${['What They Asked','What I Found','What I Did','How I Know It Worked'][i]}</dt><dd>${esc(x)}</dd>`).join('');
 $('links').innerHTML=(v.code?`<a href="${esc(v.code)}">See The Code</a>`:'')+(next?`<button data-id="${next.id}">Next: ${esc(next.title)}</button>`:'');
 const soon=V.filter(x=>x.ch===c.n&&!x.clip&&!x.story);
