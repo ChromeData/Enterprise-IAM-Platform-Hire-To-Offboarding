@@ -1,4 +1,15 @@
 {
+ "start": {
+  "title": "Start Here: What The Lab Is",
+  "story": "She quit. Every account she had needs to be off, and somebody has to prove it. That's the kind of problem this whole platform is built for.",
+  "show": "I walk through the platform and what each tool does, then shut off one leaver everywhere: Active Directory in 7 seconds, Entra ID in under 3 minutes, AWS in 9.",
+  "hook": [
+   "She quit.",
+   "Still has access?"
+  ],
+  "thumb": "start",
+  "tools": "Entra ID, Active Directory, ServiceNow, Okta, AWS, Intune, Delinea, HashiCorp Vault, Sentinel, Splunk, Terraform, GitHub Actions, PowerShell, Docker"
+ },
  "chapters": [
   {
    "n": 1,

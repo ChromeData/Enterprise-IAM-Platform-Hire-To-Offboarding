@@ -39,7 +39,10 @@ NAME = "Enterprise IAM Platform: Automated Employee Access From Hire To Offboard
 d = json.loads(read("build", "chapters.json"))
 days = json.loads(read("build", "activity.json"))
 todo = json.loads(read("build", "todo.json"))
-rows, chapters = [], []
+chapters = []
+rows = [dict(d["start"], id="start", ch=0, text="")]  # the opening video. Add "clip" and "length" when it's filmed.
+if d["start"].get("clip"):
+    assert os.path.exists(at("videos", d["start"]["clip"] + ".mp4")) and d["start"]["length"]
 for c in d["chapters"]:
     for i, l in enumerate(c["lessons"], 1):
         r = dict(id=f"{c['n']}-{i}", ch=c["n"], title=l["title"], text=l["line"], todo=todo.get(f"{c['n']}-{i}"))

@@ -39,7 +39,7 @@ h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:
 #links a{padding:10px 0;font-weight:700}
 #about p{margin:0 0 12px;font-size:17px;max-width:66ch}#about p+p{font-size:16px;color:var(--soft)}
 #links button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:start}
-details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
 summary{display:grid;grid-template-columns:22px minmax(0,1fr) 12px;gap:8px;align-items:center;min-height:44px;padding:8px 6px;font-weight:700;line-height:1.25;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary>span:first-child{color:var(--soft);font-variant-numeric:tabular-nums}
@@ -47,6 +47,7 @@ summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-
 [open]>summary::after{transform:translateY(2px) rotate(225deg)}
 summary:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .in{padding:0 6px 10px 36px}
+.in.top{padding:0 0 10px}.in.top button{width:100%;margin:0;font-weight:700}#about p:empty{display:none}
 h3{font-size:14px;color:var(--soft);font-weight:500;margin:6px 0 2px}
 .in button{width:calc(100% + 20px);margin-inline:-10px;min-height:44px;display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:start;font:inherit;font-weight:500;line-height:1.3;color:inherit;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
 .in button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
@@ -80,27 +81,27 @@ const V=/*DATA*/[],C=/*CHAPTERS*/[],$=i=>document.getElementById(i),P=V.filter(v
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
 const row=v=>`<button data-id="${v.id}"><span>${esc(v.title)}</span><small>${v.clip?v.length:v.todo?v.todo+' to do':v.todo===0?'Done':''}</small></button>`;
 const part=(h,x)=>x?`<h3>${h}</h3>${x}`:'';
-$('list').innerHTML=C.map(c=>{const m=P.filter(v=>v.ch===c.n);
+$('list').innerHTML=`<div class="in top">${row(P[0])}</div>`+C.map(c=>{const m=P.filter(v=>v.ch===c.n);
 return `<details name="ch" id="chapter-${c.n}"><summary><span>${c.n}</span><span>${esc(c.title)}</span></summary><div class="in">`+part('Topics',m.map(row).join(''))+`</div></details>`}).join('');
 let cur;
-const words=v=>{const c=C.find(c=>c.n===v.ch),next=P[P.indexOf(v)+1];
+const words=v=>{const c=C.find(c=>c.n===v.ch)||{},next=P[P.indexOf(v)+1];
 $('title').textContent=v.title;$('text').textContent=v.story||v.text;$('show').textContent=v.show||'';
 $('four').innerHTML=(v.four||[]).map((x,i)=>`<dt>${['What They Asked','What I Found','What I Did','How I Know It Worked'][i]}</dt><dd>${esc(x)}</dd>`).join('');
 $('links').innerHTML=(v.code?`<a href="${esc(v.code)}">See The Code</a>`:'')+(next?`<button data-id="${next.id}">Next: ${esc(next.title)}</button>`:'');
 // the chapter's own words show once, on its first topic
-$('about').innerHTML=P.find(x=>x.ch===c.n)===v?`<p>${esc(c.why)}</p><p>Works with ${esc(c.tools)}</p>`:'';};
-const show=(id,play)=>{const v=P.find(x=>x.id===id)||P.find(x=>x.four)||P[0];cur=v.id;words(v);
+$('about').innerHTML=!v.ch?`<p></p><p>Works with ${esc(v.tools)}</p>`:P.find(x=>x.ch===c.n)===v?`<p>${esc(c.why)}</p><p>Works with ${esc(c.tools)}</p>`:'';};
+const show=(id,play)=>{const v=P.find(x=>x.id===id)||P[0];cur=v.id;words(v);
 const pic=v.thumb?` style="background-image:linear-gradient(90deg,#050706d9,#05070600 62%),url(thumbs/${v.thumb}.jpg)"`:'',hook=v.hook?`<b>${esc(v.hook[0])}<em>${esc(v.hook[1])}</em></b>`:`<b>${esc(v.title)}</b>`;
 $('stage').innerHTML=!v.clip?`<div class="cover pic"${pic}>${hook}</div>`:`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover${v.thumb?' pic':''}"${pic} id="cover">${hook}<span><i></i>Play, ${v.length}</span></button>`;
-$('chapter-'+v.ch).open=true;
+document.querySelectorAll('#list details').forEach(d=>{d.open=d.id==='chapter-'+v.ch});
 document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===cur));
 const m=$('stage').firstChild,go=()=>{$('cover').remove();m.controls=true;m.play().catch(()=>{});m.focus({preventScroll:true})};
 if(!v.clip){if(play&&($('stage').getBoundingClientRect().top<0||innerWidth<941))$('stage').scrollIntoView({block:'start'});return}
 $('cover').onclick=go;
 if(play){go();if($('stage').getBoundingClientRect().top<0||innerWidth<941)$('stage').scrollIntoView({block:'start'})}};
-document.querySelector('main').onclick=e=>{const s=e.target.closest('summary');if(s&&!s.parentNode.open){e.preventDefault();const id=s.parentNode.id;show(P.find(v=>v.ch==id.slice(8)).id);history.replaceState(null,'','#'+id);s.scrollIntoView({block:'nearest'});return}
-const b=e.target.closest('button[data-id]');if(b){show(b.dataset.id,true);history.replaceState(null,'','#'+b.dataset.id)}};
-// #chapter-4 opens a chapter, #4-1 opens a topic
+document.querySelector('main').onclick=e=>{const s=e.target.closest('summary');if(s&&!s.parentNode.open){e.preventDefault();const id=s.parentNode.id;show(P.find(v=>v.ch==id.slice(8)).id);s.scrollIntoView({block:'nearest'});return}
+const b=e.target.closest('button[data-id]');if(b){show(b.dataset.id,true)}};
+// The site always opens on the intro. A link ending in #chapter-4 or #4-1 still opens that spot.
 const D=/*DAYS*/{},tip=$('tip'),year=document.querySelector('.year');
 const hide=()=>{tip.hidden=true};
 const open=e=>{const r=e.target.closest('rect[data-d]');if(!r)return hide();const t=D[r.dataset.d],box=$('activity').getBoundingClientRect();
@@ -108,11 +109,10 @@ tip.innerHTML=`<b>${t.length} ticket${t.length>1?'s':''} on ${new Date(r.dataset
 tip.hidden=false;const q=r.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(q.left-box.left-20,box.width-tip.offsetWidth))+'px';tip.style.top=q.top-box.top-tip.offsetHeight-8+'px'};
 for(const k of ['mouseover','focusin','click'])year.addEventListener(k,open);
 year.addEventListener('mouseleave',hide);year.addEventListener('focusout',hide);year.addEventListener('scroll',hide);addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
-const from=()=>{const h=location.hash.slice(1),c=/^chapter-(\d)$/.exec(h);show(c?P.find(v=>v.ch==c[1])?.id:h)};
+const from=()=>{const h=location.hash.slice(1);if(h)history.replaceState(null,'',location.pathname+location.search);const c=/^chapter-(\d)$/.exec(h);show(c?P.find(v=>v.ch==c[1])?.id:h)};
 // Save room for the longest topic and the longest chapter list, so nothing below them moves when you switch. Phones skip it: a tap there goes back to the picture.
-let wide;const hold=()=>{wide=innerWidth;const w=$('words'),l=$('list'),all=[...l.children],on=all.find(d=>d.open);w.style.minHeight=l.style.minHeight='';if(wide<941)return;
+let wide;const hold=()=>{wide=innerWidth;const w=$('words'),l=$('list'),all=[...l.querySelectorAll('details')],on=all.find(d=>d.open);w.style.minHeight=l.style.minHeight='';if(wide<941)return;
 let a=0,b=0;for(const v of P){words(v);a=Math.max(a,w.getBoundingClientRect().height)}for(const d of all){d.open=true;b=Math.max(b,l.getBoundingClientRect().height)}
-on.open=true;words(P.find(v=>v.id===cur));w.style.minHeight=Math.ceil(a)+'px';l.style.minHeight=Math.ceil(b)+'px'};
+for(const d of all)d.open=d===on;words(P.find(v=>v.id===cur));w.style.minHeight=Math.ceil(a)+'px';l.style.minHeight=Math.ceil(b)+'px'};
 addEventListener('hashchange',from);from();hold();document.fonts.ready.then(hold);addEventListener('resize',()=>{if(innerWidth!==wide)hold()});
-if(/^#chapter-\d$/.test(location.hash)&&innerWidth>940)addEventListener('load',()=>setTimeout(()=>scrollTo(0,0)));
 }</script></body></html>
