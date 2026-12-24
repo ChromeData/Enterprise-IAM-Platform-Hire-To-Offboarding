@@ -9,23 +9,53 @@
       "lessons": [
         {
           "title": "New Hire",
-          "line": "HR adds a person, and their accounts get made."
+          "line": "HR adds a person, and their accounts get made.",
+          "story": "A new nurse starts Monday. HR types her record once, and her accounts have to be there when she walks in.",
+          "hook": [
+            "She starts Monday.",
+            "Is anything ready?"
+          ],
+          "thumb": "1-1"
         },
         {
           "title": "Access On Day One",
-          "line": "Their job title decides which apps they get."
+          "line": "Their job title decides which apps they get.",
+          "story": "New staff should open their laptop and find the right apps waiting. Sometimes the apps never show up, and somebody has to find out why.",
+          "hook": [
+            "It's day one.",
+            "Where are his apps?"
+          ],
+          "thumb": "1-2"
         },
         {
           "title": "Request More Access",
-          "line": "A nurse asks, her manager decides, and the access ends on a date."
+          "line": "A nurse asks, her manager decides, and the access ends on a date.",
+          "story": "A nurse needs one more app for a while. The right person has to decide, and the access has to end when the need does.",
+          "hook": [
+            "She asked Tuesday.",
+            "Who says yes?"
+          ],
+          "thumb": "1-3"
         },
         {
           "title": "Job Change",
-          "line": "New access arrives, and the old access goes away."
+          "line": "New access arrives, and the old access goes away.",
+          "story": "People move between departments. The new job needs new access, and the old access shouldn't come along.",
+          "hook": [
+            "He changed jobs.",
+            "What did he keep?"
+          ],
+          "thumb": "1-4"
         },
         {
           "title": "Leaver",
-          "line": "Every account is shut off, and every session ends."
+          "line": "Every account is shut off, and every session ends.",
+          "story": "Someone's last day was yesterday. Every account has to be off, and every place they're still signed in has to close.",
+          "hook": [
+            "He quit.",
+            "Still has access?"
+          ],
+          "thumb": "1-5"
         }
       ],
       "code": [
@@ -35,15 +65,7 @@
         }
       ],
       "why": "HR makes one change, and the accounts, apps and sign-outs follow. When this breaks, a new nurse can't work, or someone who left can still get in.",
-      "tools": "Entra ID, Active Directory, ServiceNow, AWS",
-      "first_run_ids": [
-        "01",
-        "02",
-        "03",
-        "04",
-        "05",
-        "06"
-      ]
+      "tools": "Entra ID, Active Directory, ServiceNow, AWS"
     },
     {
       "n": 2,
@@ -142,8 +164,7 @@
         }
       ],
       "why": "One sign-in is easier for staff, and it's one place to shut off. When it fails, the error says where to look: the app, the person or the token.",
-      "tools": "Entra ID, Okta, AWS, Grafana",
-      "first_run_ids": []
+      "tools": "Entra ID, Okta, AWS, Grafana"
     },
     {
       "n": 3,
@@ -154,23 +175,38 @@
       "lessons": [
         {
           "title": "Sign-In Rules And Passkeys",
-          "line": "Write a rule, try it on a few people, then turn it on."
+          "line": "Write a rule, try it on a few people, then turn it on.",
+          "story": "A password alone doesn't prove who's there. The hospital wants stronger sign-in without stopping a nurse in the middle of a shift.",
+          "hook": [
+            "Right password.",
+            "Right person?"
+          ],
+          "thumb": "3-1"
         },
         {
           "title": "Account Recovery",
-          "line": "Help someone who lost their phone without helping an attacker."
+          "line": "Help someone who lost their phone without helping an attacker.",
+          "story": "Someone calls the help desk and says their phone is gone. It might be a nurse who needs to work, or it might be an attacker.",
+          "hook": [
+            "He lost his phone.",
+            "Is it really him?"
+          ],
+          "thumb": "3-2"
         },
         {
           "title": "Device Health",
-          "line": "Only a healthy work device gets in."
+          "line": "Only a healthy work device gets in.",
+          "story": "Staff chart from home on all kinds of laptops. Only the healthy ones should reach patient records.",
+          "hook": [
+            "Her sign-in is fine.",
+            "Is her laptop?"
+          ],
+          "thumb": "3-3"
         }
       ],
       "code": [],
       "why": "A stolen password shouldn't be enough to get in. These rules ask for more when they should, without locking out a nurse in the middle of a shift.",
-      "tools": "Entra Conditional Access, passkeys, Intune",
-      "first_run_ids": [
-        "07"
-      ]
+      "tools": "Entra Conditional Access, passkeys, Intune"
     },
     {
       "n": 4,
@@ -181,26 +217,56 @@
       "lessons": [
         {
           "title": "Temporary Admin Rights With PIM",
-          "line": "Ask, approve, use it, and it turns itself off."
+          "line": "Ask, approve, use it, and it turns itself off.",
+          "story": "The help desk needs admin rights to do its job, but not all day. Someone asks, someone approves, and the rights turn off again.",
+          "hook": [
+            "Admin for an hour.",
+            "Then what?"
+          ],
+          "thumb": "4-1"
         },
         {
           "title": "Break-Glass Accounts",
-          "line": "The emergency way in, and the alarm on it."
+          "line": "The emergency way in, and the alarm on it.",
+          "story": "If sign-in breaks for everyone, the hospital still needs a way in. That way in has to work, and somebody has to hear about it when it's used.",
+          "hook": [
+            "Everyone's locked out.",
+            "Who has the key?"
+          ],
+          "thumb": "4-2"
         },
         {
           "title": "Password Vault And Recorded Sessions",
           "line": "Admin passwords nobody has to know.",
-          "later": true
+          "later": true,
+          "story": "Shared admin passwords get written down and passed around. A vault holds them, hands them out for one job, and keeps a record.",
+          "hook": [
+            "Nobody knows it.",
+            "That's the point."
+          ],
+          "thumb": "4-3"
         },
         {
           "title": "Admin Access In AWS And Azure",
           "line": "Short, narrow server access.",
-          "later": true
+          "later": true,
+          "story": "An engineer needs to fix one server in the cloud. They should get that server, for a short time, and nothing else.",
+          "hook": [
+            "One server.",
+            "One hour."
+          ],
+          "thumb": "4-4"
         },
         {
           "title": "Protect Active Directory",
           "line": "Keep the top admin accounts off everyday computers.",
-          "later": true
+          "later": true,
+          "story": "A few Active Directory accounts can control every computer in the hospital. They need more protection than any other account.",
+          "hook": [
+            "Lose one account.",
+            "Lose them all?"
+          ],
+          "thumb": "4-5"
         }
       ],
       "code": [
@@ -210,14 +276,7 @@
         }
       ],
       "why": "An admin can change almost anything, so nobody should hold that power all day. It's asked for, approved, timed and written down.",
-      "tools": "Entra PIM, Active Directory, AWS, Azure",
-      "first_run_ids": [
-        "08",
-        "09",
-        "10",
-        "11",
-        "12"
-      ]
+      "tools": "Entra PIM, Active Directory, AWS, Azure"
     },
     {
       "n": 5,
@@ -227,20 +286,54 @@
       "line": "Checking that people should still have what they have, and proving it.",
       "lessons": [
         {
+          "title": "Access Packages And Approvals",
+          "line": "Ask for access, get a decision, and lose it on a date.",
+          "story": "A department puts the access people need into one package. They ask for it, the right person approves it, and it ends on a date.",
+          "hook": [
+            "Thirty days.",
+            "Then who ends it?"
+          ],
+          "thumb": "5-1"
+        },
+        {
           "title": "Access Reviews And Conflicts",
-          "line": "Who should keep their access, and who has two jobs they shouldn't."
+          "line": "Who should keep their access, and who has two jobs they shouldn't.",
+          "story": "Access piles up, and some jobs shouldn't mix. Managers have to look at who has what and decide what stays.",
+          "hook": [
+            "One person.",
+            "Two keys too many?"
+          ],
+          "thumb": "5-2"
         },
         {
           "title": "Guests And Partners",
-          "line": "Let one partner in, with an end date."
+          "line": "Let one partner in, with an end date.",
+          "story": "Partners and vendors need to work with hospital staff. Each one gets in for a reason, with a sponsor and an end date.",
+          "hook": [
+            "He doesn't work here.",
+            "Should he get in?"
+          ],
+          "thumb": "5-3"
         },
         {
           "title": "Service Accounts And AI Agents",
-          "line": "Every account that isn't a person gets an owner."
+          "line": "Every account that isn't a person gets an owner.",
+          "story": "Scripts, services and AI agents sign in too. When one breaks at 2 AM, somebody has to know whose it is.",
+          "hook": [
+            "It has a login.",
+            "Who answers for it?"
+          ],
+          "thumb": "5-4"
         },
         {
           "title": "Audit Evidence",
-          "line": "Hand an auditor proof, not a promise."
+          "line": "Hand an auditor proof, not a promise.",
+          "story": "An auditor asks whether admin access was checked last quarter. The answer has to be a record they can read.",
+          "hook": [
+            "The auditor's here.",
+            "Can you prove it?"
+          ],
+          "thumb": "5-5"
         }
       ],
       "code": [
@@ -250,12 +343,7 @@
         }
       ],
       "why": "Access piles up over the years. This is how you check who still needs it, stop risky combinations, and have the answer ready for an auditor.",
-      "tools": "Entra ID Governance, ServiceNow",
-      "first_run_ids": [
-        "13",
-        "14",
-        "15"
-      ]
+      "tools": "Entra ID Governance, ServiceNow"
     },
     {
       "n": 6,
@@ -266,22 +354,28 @@
       "lessons": [
         {
           "title": "Investigate A Risky Sign-In",
-          "line": "Was it really them? What to check, and what to do next."
+          "line": "Was it really them? What to check, and what to do next.",
+          "story": "An alert says someone's sign-in looks wrong. Before anyone blocks a nurse on shift, somebody has to find out what happened.",
+          "hook": [
+            "It's her account.",
+            "Was it her?"
+          ],
+          "thumb": "6-1"
         },
         {
           "title": "Contain A Stolen Account",
-          "line": "A person approves, then the account is cut off."
+          "line": "A person approves, then the account is cut off.",
+          "story": "An attacker got into an account, and the password was reset. That may not be enough, so somebody has to check what's still open.",
+          "hook": [
+            "New password.",
+            "Is he out?"
+          ],
+          "thumb": "6-2"
         }
       ],
       "code": [],
       "why": "Sooner or later somebody gets tricked. The job is to notice fast, find out how far it went, and close every way back in.",
-      "tools": "Microsoft Sentinel, Splunk, Entra ID",
-      "first_run_ids": [
-        "16",
-        "17",
-        "24",
-        "18"
-      ]
+      "tools": "Microsoft Sentinel, Splunk, Entra ID"
     },
     {
       "n": 7,
@@ -292,177 +386,28 @@
       "lessons": [
         {
           "title": "Change Access With Terraform",
-          "line": "From the change, to the review, to the approval."
+          "line": "From the change, to the review, to the approval.",
+          "story": "Access here changes through code. Someone writes the change, someone else reads it, and nothing happens until it's approved.",
+          "hook": [
+            "One line of code.",
+            "Who gets in?"
+          ],
+          "thumb": "7-1"
         },
         {
           "title": "Test The Settings",
-          "line": "Catch it when somebody changes a setting by hand."
+          "line": "Catch it when somebody changes a setting by hand.",
+          "story": "Settings get changed by hand, and nobody writes it down. A test runs against the live settings and says what's different.",
+          "hook": [
+            "Somebody clicked.",
+            "What changed?"
+          ],
+          "thumb": "7-2"
         }
       ],
       "code": [],
       "why": "A change is written down, checked and approved before it touches anyone's access. If somebody changes a setting by hand, a test catches it.",
-      "tools": "Terraform, GitHub Actions",
-      "first_run_ids": [
-        "19",
-        "20",
-        "21"
-      ]
-    }
-  ],
-  "first_run": [
-    {
-      "id": "01-hr-hires-an-employee",
-      "title": "HR Hires An Employee",
-      "length": "1:44",
-      "text": "HR adds Sam Rivera in OrangeHRM. The form has no password field, and no ticket goes to IT.",
-      "clip": "N02-hired"
-    },
-    {
-      "id": "02-one-account-in-two-directories",
-      "title": "One Account In Two Directories",
-      "length": "0:29",
-      "text": "The new account goes to Active Directory first. Cloud Sync then makes the same account in Entra ID.",
-      "clip": "N03-one-account-two-directories"
-    },
-    {
-      "id": "03-access-on-day-one",
-      "title": "Access On Day One",
-      "length": "1:33",
-      "text": "Sam gets access from his job title: an access package, AWS sign-in through Entra, and view-only access to a patient-portal stand-in.",
-      "clip": "N04-first-day-doors"
-    },
-    {
-      "id": "04-request-more-access",
-      "title": "Request More Access",
-      "length": "2:00",
-      "text": "A nurse asks for ICU apps in ServiceNow. Her manager approves, and Entra gives the access.",
-      "clip": "N04b-the-service-desk"
-    },
-    {
-      "id": "05-the-employee-changes-jobs",
-      "title": "The Employee Changes Jobs",
-      "length": "0:40",
-      "text": "HR moves a nurse from Nursing to ICU. The account gets the ICU access package from the new department.",
-      "clip": "N20-the-employee-changes-jobs"
-    },
-    {
-      "id": "06-the-employee-leaves",
-      "title": "The Employee Leaves",
-      "length": "1:03",
-      "text": "HR ends Sam's job. Active Directory, Entra, ServiceNow, and AWS each disable the account, with no ticket.",
-      "clip": "N08-leaving"
-    },
-    {
-      "id": "07-conditional-access-and-mfa",
-      "title": "Conditional Access And MFA",
-      "length": "0:54",
-      "text": "Twelve sign-in policies are written as code, and ten are enforced. One pull request turns one policy on.",
-      "clip": "N18-conditional-access"
-    },
-    {
-      "id": "08-break-glass-accounts",
-      "title": "Break-Glass Accounts",
-      "length": "0:48",
-      "text": "Two emergency admin accounts are out of every sign-in policy (the first drill checked 11 of 11). A drill examines them, and a Sentinel rule reports each sign-in.",
-      "clip": "N19-break-glass"
-    },
-    {
-      "id": "09-temporary-admin-rights",
-      "title": "Temporary Admin Rights",
-      "length": "1:03",
-      "text": "An admin has no standing rights. He activates the help-desk role in PIM for a limited time, with a reason.",
-      "clip": "N05-the-master-key"
-    },
-    {
-      "id": "10-admin-passwords-and-recorded-sessions",
-      "title": "Admin Passwords And Recorded Sessions",
-      "length": "1:46",
-      "text": "Key Vault holds the admin secrets, Terraform reads a secret and keeps no copy, and Azure Bastion records the admin session. The first recorded sessions used a shared domain admin password.",
-      "clip": "N11-admin-passwords-and-sessions"
-    },
-    {
-      "id": "11-harden-active-directory",
-      "title": "Harden Active Directory",
-      "length": "1:14",
-      "text": "Admin tiers keep top admins off lower-tier computers. A short test refused the Tier 0 admin on a Tier 2 PC; no computer sits in those tiers yet. A scan shows the state before and after.",
-      "clip": "N12-hardening-ad"
-    },
-    {
-      "id": "12-admin-access-in-aws-and-azure",
-      "title": "Admin Access In AWS And Azure",
-      "length": "1:06",
-      "text": "People reach an AWS server shell only through Session Manager, during a temporary admin window. My automation role still had standing admin and opened a shell with no activation. In Azure an admin borrows a narrow VM role.",
-      "clip": "N15-aws-server-access-and-azure-least-privilege"
-    },
-    {
-      "id": "13-access-governance",
-      "title": "Access Governance",
-      "length": "1:14",
-      "text": "Access reviews, access that expires, and blocked combinations of access, each configured as code.",
-      "clip": "N10-microsoft-features"
-    },
-    {
-      "id": "14-service-accounts-and-robots",
-      "title": "Service Accounts And Robots",
-      "length": "0:39",
-      "text": "The first inventory found 19 app and managed identities and 27 findings. Eight had no owner then; a re-run found none. User-type service accounts are not in this inventory.",
-      "clip": "N21-service-accounts"
-    },
-    {
-      "id": "15-audit-evidence",
-      "title": "Audit Evidence",
-      "length": "1:12",
-      "text": "One click files seven evidence records in a store that the writers cannot change or delete. Each record has a SHA-256 hash. In the lab the store's policy stays Unlocked.",
-      "clip": "N09-the-logbook"
-    },
-    {
-      "id": "16-detection-in-sentinel",
-      "title": "Detection In Sentinel",
-      "length": "0:54",
-      "text": "A detection rule, written as code, finds an admin activation and opens an incident in Microsoft Sentinel.",
-      "clip": "N06-the-cameras"
-    },
-    {
-      "id": "17-detection-in-splunk",
-      "title": "Detection In Splunk",
-      "length": "0:46",
-      "text": "The same rules in the Splunk search language, tested on the same test events. One fired on live tenant rows.",
-      "clip": "N07-the-second-camera"
-    },
-    {
-      "id": "18-contain-a-compromised-account",
-      "title": "Contain A Compromised Account",
-      "length": "1:02",
-      "text": "A Sentinel incident asks a named approver in Teams. After the approval, a playbook revokes the sessions and disables a cloud-only account. An account from Active Directory gets a flag for a person.",
-      "clip": "N22-contain-an-account"
-    },
-    {
-      "id": "24-prove-the-alarms-work",
-      "title": "Prove The Alarms Work",
-      "length": "1:27",
-      "text": "Six Sentinel rules never fired. Five pass their tests and stay quiet on the real logs. The Kerberoasting rule failed on rows in the real log shape, and the fix is in the repo, not deployed.",
-      "clip": "N24-prove-the-alarms-work"
-    },
-    {
-      "id": "19-change-access-with-code",
-      "title": "Change Access With Code",
-      "length": "2:06",
-      "text": "A Terraform change moves AWS access from nurses to cloud engineers, from commit to pull request to plan.",
-      "clip": "N01-the-blueprints"
-    },
-    {
-      "id": "20-checks-on-the-code",
-      "title": "Checks On The Code",
-      "length": "0:41",
-      "text": "A Kubernetes permission check, and scanners seen to fail on an unsafe file on every pull request.",
-      "clip": "N16-code-checks"
-    },
-    {
-      "id": "21-the-lab-in-vs-code-and-github",
-      "title": "The Lab In VS Code And GitHub",
-      "length": "0:55",
-      "text": "The code in VS Code, the GitHub Actions runs, the pull requests, and the approval before each apply.",
-      "clip": "N17-close-vscode-github"
+      "tools": "Terraform, GitHub Actions"
     }
   ]
 }

@@ -4,7 +4,7 @@ The green squares come from build/activity.json, which is made from the closed d
 To open a lesson, give it: "clip" (file name in videos/, no extension), "length" ("6:10"), and four lines:
 "asked", "found", "did", "proof". Optional "code": a folder in this repo. Without a clip a lesson can't be clicked.
 A lesson with a "story" opens without a video too: it shows a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), the story and the tickets I closed on that topic.
-Each chapter also has "why" and "tools" (shown under the video) and "first_run_ids", the old no-voice videos that belong to it.
+Each chapter also has "why" and "tools" (shown under the video).
 """
 import datetime as dt, html, io, json, os
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +39,6 @@ NAME = "Enterprise IAM Platform: Automated Employee Access From Hire To Offboard
 d = json.loads(read("build", "chapters.json"))
 days = json.loads(read("build", "activity.json"))
 rows, chapters = [], []
-first = {v["id"][:2]: v for v in d["first_run"]}
 for c in d["chapters"]:
     for i, l in enumerate(c["lessons"], 1):
         r = dict(id=f"{c['n']}-{i}", ch=c["n"], title=l["title"], text=l["line"])
@@ -55,12 +54,7 @@ for c in d["chapters"]:
         else:
             r["length"] = "Filming next" if c["first"] and not l.get("later") else "Coming soon"
         rows.append(r)
-    for i in c["first_run_ids"]:
-        v = first.pop(i)
-        assert os.path.exists(at("videos", v["clip"] + ".mp4")), v["clip"]
-        rows.append(dict(v, ch=c["n"], old=1))
     chapters.append(dict(n=c["n"], title=c["title"], line=c["line"], why=c["why"], tools=c["tools"]))
-assert not first, first
 n = sum(len(c["lessons"]) for c in d["chapters"])
 js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 t = read("build", "template.html").replace("/*DATA*/[]", js(rows)).replace("/*CHAPTERS*/[]", js(chapters))
@@ -76,11 +70,11 @@ seen = "\n".join(f"- **{c['title']}.** {c['line']}" for c in d["chapters"])
 code = "\n".join(f"- [{k['title']}](chapters/{c['n']}-{c['slug']}/{k['folder']})" for c in d["chapters"] for k in c["code"])
 write(f"""# {NAME}
 
-[![She quit. Still has access? Watch the videos.](player.jpg)]({SITE})
+[![She quit. Still has access? See the lab.](player.jpg)]({SITE})
 
-A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, Active Directory, AWS, Okta, ServiceNow and **Terraform**. Each video follows one job from start to finish.
+A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, Active Directory, AWS, Okta, ServiceNow and **Terraform**. Each topic is a problem the hospital has, and the tickets I closed to fix it.
 
-**[Watch the videos]({SITE})**
+**[See the lab]({SITE})**
 
 ## What You'll See
 
@@ -98,6 +92,6 @@ A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, 
 
 ## Where It Stands
 
-The first videos have no voice. I'm refilming them and talking through the work, so some chapters are still coming. I built the lab with an AI coding assistant, and I made the design decisions.
+I'm filming a video for each topic, talking through the work. None are up yet. I built the lab with an AI coding assistant, and I made the design decisions.
 """, "README.md")
 print(len(d["chapters"]), "chapters,", n, "lessons,", sum("four" in r for r in rows), "open")

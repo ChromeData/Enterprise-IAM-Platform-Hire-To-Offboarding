@@ -63,7 +63,7 @@ rect[data-d]{cursor:pointer}rect[data-d]:hover,rect[data-d]:focus{outline:2px so
 @media(max-width:940px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:20px}aside{grid-area:auto}#four{grid-template-columns:1fr;gap:0}#four dd{margin-bottom:10px}}
 </style></head><body><div class="wrap">
 <header><div><h1>Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding</h1>
-<p>See what happens to someone's access when they're hired, change jobs or leave. It's a working lab for a made-up hospital. The videos up now have no voice, and I'm refilming them to talk through the work.</p></div>
+<p>See what happens to someone's access when they're hired, change jobs or leave. It's a working lab for a made-up hospital. I'm filming a video for each topic, and none are up yet.</p></div>
 <nav><a href="https://github.com/ChromeData/Enterprise-IAM-Platform-Hire-To-Offboarding">Code on GitHub</a></nav></header>
 <main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><dl id="four"></dl><div id="tickets"></div><div id="links"></div></section>
 <aside aria-label="Chapters" id="list"></aside><section id="about"></section></main>
@@ -74,13 +74,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
 const row=v=>`<button data-id="${v.id}"><span>${esc(v.title)}</span><small>${v.clip?v.length:v.tickets.length?v.tickets.length+(v.tickets.length>1?' tickets':' ticket'):''}</small></button>`;
 const part=(h,x)=>x?`<h3>${h}</h3>${x}`:'';
 $('list').innerHTML=C.map(c=>{const m=P.filter(v=>v.ch===c.n);
-return `<details name="ch" id="chapter-${c.n}"><summary><span>${c.n}</span><span>${esc(c.title)}</span></summary><div class="in">`+part(m.some(v=>v.story)?'Topics':'With voice',m.filter(v=>!v.old).map(row).join(''))+part('First run, no voice',m.filter(v=>v.old).map(row).join(''))+`</div></details>`}).join('');
+return `<details name="ch" id="chapter-${c.n}"><summary><span>${c.n}</span><span>${esc(c.title)}</span></summary><div class="in">`+part('Topics',m.map(row).join(''))+`</div></details>`}).join('');
 let cur;
-const show=(id,play)=>{const v=P.find(x=>x.id===id)||P.find(x=>x.four)||P.find(x=>x.id==='06-the-employee-leaves'),c=C.find(c=>c.n===v.ch),next=P[P.indexOf(v)+1];cur=v.id;
+const show=(id,play)=>{const v=P.find(x=>x.id===id)||P.find(x=>x.four)||P.find(x=>x.id==='1-5'),c=C.find(c=>c.n===v.ch),next=P[P.indexOf(v)+1];cur=v.id;
 const pic=v.thumb?` style="background-image:linear-gradient(90deg,#050706d9,#05070600 62%),url(thumbs/${v.thumb}.jpg)"`:'',words=v.hook?`<b>${esc(v.hook[0])}<em>${esc(v.hook[1])}</em></b>`:`<b>${esc(v.title)}</b>`;
 $('stage').innerHTML=!v.clip?`<div class="cover pic"${pic}>${words}<span>${v.length}</span></div>`:`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover${v.thumb?' pic':''}"${pic} id="cover">${words}<span><i></i>Play, ${v.length}</span></button>`;
 $('title').textContent=v.title;$('text').textContent=v.story||v.text;
-$('tickets').innerHTML=!v.story?'':(v.tickets.length?`<h3>Tickets I closed</h3><ul>${v.tickets.map(t=>`<li><span>${esc(t[0])}</span><small>${t[1]}</small></li>`).join('')}</ul>`:'<h3>No tickets closed here yet</h3>');
+$('tickets').innerHTML=v.story&&v.tickets.length?`<h3>Tickets I closed</h3><ul>${v.tickets.map(t=>`<li><span>${esc(t[0])}</span><small>${t[1]}</small></li>`).join('')}</ul>`:'';
 $('four').innerHTML=(v.four||[]).map((x,i)=>`<dt>${['What They Asked','What I Found','What I Did','How I Know It Worked'][i]}</dt><dd>${esc(x)}</dd>`).join('');
 $('links').innerHTML=(v.code?`<a href="${esc(v.code)}">See The Code</a>`:'')+(next?`<button data-id="${next.id}">Next: ${esc(next.title)}</button>`:'');
 const soon=V.filter(x=>x.ch===c.n&&!x.clip&&!x.story);
@@ -93,7 +93,7 @@ $('cover').onclick=go;
 if(play){go();if($('stage').getBoundingClientRect().top<0||innerWidth<941)$('stage').scrollIntoView({block:'start'})}};
 document.querySelector('main').onclick=e=>{const s=e.target.closest('summary');if(s&&!s.parentNode.open){e.preventDefault();const id=s.parentNode.id;show(P.find(v=>v.ch==id.slice(8)).id);history.replaceState(null,'','#'+id);s.scrollIntoView({block:'nearest'});return}
 const b=e.target.closest('button[data-id]');if(b){show(b.dataset.id,true);history.replaceState(null,'','#'+b.dataset.id)}};
-// #chapter-4 opens a chapter, #09-temporary-admin-rights opens a video
+// #chapter-4 opens a chapter, #4-1 opens a topic
 const D=/*DAYS*/{},tip=$('tip'),year=document.querySelector('.year');
 const hide=()=>{tip.hidden=true};
 const open=e=>{const r=e.target.closest('rect[data-d]');if(!r)return hide();const t=D[r.dataset.d],box=$('activity').getBoundingClientRect();
