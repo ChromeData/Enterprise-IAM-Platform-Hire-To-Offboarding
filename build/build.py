@@ -3,6 +3,7 @@ The green squares come from build/activity.json, which is made from the closed d
 
 To open a lesson, give it: "clip" (file name in videos/, no extension), "length" ("6:10"), and four lines:
 "asked", "found", "did", "proof". Optional "code": a folder in this repo. Without a clip a lesson can't be clicked.
+A lesson with a "story" opens without a video too: it shows a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), the story and the tickets I closed on that topic.
 Each chapter also has "why" and "tools" (shown under the video) and "first_run_ids", the old no-voice videos that belong to it.
 """
 import datetime as dt, html, io, json, os
@@ -36,11 +37,15 @@ REPO = "https://github.com/ChromeData/Enterprise-IAM-Platform-Hire-To-Offboardin
 SITE = "https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/"
 NAME = "Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding"
 d = json.loads(read("build", "chapters.json"))
+days = json.loads(read("build", "activity.json"))
 rows, chapters = [], []
 first = {v["id"][:2]: v for v in d["first_run"]}
 for c in d["chapters"]:
     for i, l in enumerate(c["lessons"], 1):
         r = dict(id=f"{c['n']}-{i}", ch=c["n"], title=l["title"], text=l["line"])
+        if l.get("story"):
+            assert os.path.exists(at("thumbs", l["thumb"] + ".jpg")), l["thumb"]
+            r.update(story=l["story"], hook=l["hook"], thumb=l["thumb"], tickets=[[x[1], f"{dt.date.fromisoformat(k):%b} {int(k[8:])}"] for k in sorted(days) for x in days[k] if x[0] == c["n"] and x[2] == i])
         if l.get("clip"):
             assert os.path.exists(at("videos", l["clip"] + ".mp4")) and all(l.get(k) for k in ("asked", "found", "did", "proof")), l["title"]
             r.update(clip=l["clip"], length=l["length"], four=[l["asked"], l["found"], l["did"], l["proof"]])
@@ -59,7 +64,6 @@ assert not first, first
 n = sum(len(c["lessons"]) for c in d["chapters"])
 js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 t = read("build", "template.html").replace("/*DATA*/[]", js(rows)).replace("/*CHAPTERS*/[]", js(chapters))
-days = json.loads(read("build", "activity.json"))
 total = sum(map(len, days.values()))
 count = f"{total} tickets closed on {len(days)} days"
 t = t.replace("/*DAYS*/{}", js(days)).replace("<!--SQUARES-->", squares(days, True)).replace("<!--COUNT-->", count)

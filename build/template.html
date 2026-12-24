@@ -28,10 +28,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;grid-templa
 .cover span{display:flex;align-items:center;gap:14px;font-weight:700}
 .cover i{width:56px;height:56px;border-radius:50%;background:#0e1a13;display:grid;place-items:center}
 .cover i::after{content:"";border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#b8f0cf;margin-left:5px}
+.pic{background:#050706 center/cover;color:#fff;align-content:center}.stage{container-type:inline-size}.cover.pic{padding:5cqw;gap:3cqw}.pic b{max-width:43cqw;font-size:7cqw;text-wrap:wrap}.pic span{font-size:max(13px,2cqw)}.pic em{display:block;font-style:normal;color:#8ff0bd}.pic i{background:#8ff0bd}.pic i::after{border-left-color:#0e1a13}div.cover{cursor:default}div.cover span{justify-self:start;border:2px solid #8ff0bd;border-radius:99px;padding:4px 16px;color:#8ff0bd}
 .cover:hover i{transform:scale(1.06)}
 h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:20px 0 6px}
 #text{margin:0 0 12px;font-size:17px;max-width:66ch}
 #four{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0 0 12px;max-width:72ch}#four dt{font-weight:700}#four dd{margin:0}
+#tickets h3{font-size:16px;font-weight:700;color:inherit;margin:18px 0 4px}#tickets ul{list-style:none;margin:0;padding:0;max-width:72ch}#tickets li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}#tickets small{flex:none;font-size:14px;color:var(--soft)}#tickets p{margin:12px 0;color:var(--soft)}
 #links{display:flex;flex-wrap:wrap;gap:4px 22px}
 #links a{padding:10px 0;font-weight:700}
 #about{border-top:1px solid var(--line);padding-top:18px}
@@ -63,27 +65,30 @@ rect[data-d]{cursor:pointer}rect[data-d]:hover,rect[data-d]:focus{outline:2px so
 <header><div><h1>Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding</h1>
 <p>See what happens to someone's access when they're hired, change jobs or leave. It's a working lab for a made-up hospital. The videos up now have no voice, and I'm refilming them to talk through the work.</p></div>
 <nav><a href="https://github.com/ChromeData/Enterprise-IAM-Platform-Hire-To-Offboarding">Code on GitHub</a></nav></header>
-<main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><dl id="four"></dl><div id="links"></div></section>
+<main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><dl id="four"></dl><div id="tickets"></div><div id="links"></div></section>
 <aside aria-label="Chapters" id="list"></aside><section id="about"></section></main>
 <section id="activity"><h2><!--COUNT--></h2><p>Each green square is a day I closed tickets in this lab. Pick one to see what I worked on.</p><div class="year" role="group" aria-label="Tickets closed by day"><!--SQUARES--></div><div id="tip" role="status" hidden></div></section></div>
 <script>{
-const V=/*DATA*/[],C=/*CHAPTERS*/[],$=i=>document.getElementById(i),P=V.filter(v=>v.clip);
+const V=/*DATA*/[],C=/*CHAPTERS*/[],$=i=>document.getElementById(i),P=V.filter(v=>v.clip||v.story);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-const row=v=>`<button data-id="${v.id}"><span>${esc(v.title)}</span><small>${v.length}</small></button>`;
+const row=v=>`<button data-id="${v.id}"><span>${esc(v.title)}</span><small>${v.clip?v.length:v.tickets.length?v.tickets.length+(v.tickets.length>1?' tickets':' ticket'):''}</small></button>`;
 const part=(h,x)=>x?`<h3>${h}</h3>${x}`:'';
 $('list').innerHTML=C.map(c=>{const m=P.filter(v=>v.ch===c.n);
-return `<details name="ch" id="chapter-${c.n}"><summary><span>${c.n}</span><span>${esc(c.title)}</span></summary><div class="in">`+part('With voice',m.filter(v=>!v.old).map(row).join(''))+part('First run, no voice',m.filter(v=>v.old).map(row).join(''))+`</div></details>`}).join('');
+return `<details name="ch" id="chapter-${c.n}"><summary><span>${c.n}</span><span>${esc(c.title)}</span></summary><div class="in">`+part(m.some(v=>v.story)?'Topics':'With voice',m.filter(v=>!v.old).map(row).join(''))+part('First run, no voice',m.filter(v=>v.old).map(row).join(''))+`</div></details>`}).join('');
 let cur;
 const show=(id,play)=>{const v=P.find(x=>x.id===id)||P.find(x=>x.four)||P.find(x=>x.id==='06-the-employee-leaves'),c=C.find(c=>c.n===v.ch),next=P[P.indexOf(v)+1];cur=v.id;
-$('stage').innerHTML=`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover" id="cover"><b>${esc(v.title)}</b><span><i></i>Play, ${v.length}</span></button>`;
-$('title').textContent=v.title;$('text').textContent=v.text;
+const pic=v.thumb?` style="background-image:linear-gradient(90deg,#050706d9,#05070600 62%),url(thumbs/${v.thumb}.jpg)"`:'',words=v.hook?`<b>${esc(v.hook[0])}<em>${esc(v.hook[1])}</em></b>`:`<b>${esc(v.title)}</b>`;
+$('stage').innerHTML=!v.clip?`<div class="cover pic"${pic}>${words}<span>${v.length}</span></div>`:`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover${v.thumb?' pic':''}"${pic} id="cover">${words}<span><i></i>Play, ${v.length}</span></button>`;
+$('title').textContent=v.title;$('text').textContent=v.story||v.text;
+$('tickets').innerHTML=!v.story?'':(v.tickets.length?`<h3>Tickets I closed</h3><ul>${v.tickets.map(t=>`<li><span>${esc(t[0])}</span><small>${t[1]}</small></li>`).join('')}</ul>`:'<h3>No tickets closed here yet</h3>');
 $('four').innerHTML=(v.four||[]).map((x,i)=>`<dt>${['What They Asked','What I Found','What I Did','How I Know It Worked'][i]}</dt><dd>${esc(x)}</dd>`).join('');
 $('links').innerHTML=(v.code?`<a href="${esc(v.code)}">See The Code</a>`:'')+(next?`<button data-id="${next.id}">Next: ${esc(next.title)}</button>`:'');
-const soon=V.filter(x=>x.ch===c.n&&!x.clip);
+const soon=V.filter(x=>x.ch===c.n&&!x.clip&&!x.story);
 $('about').innerHTML=`<h2>Chapter ${c.n}: ${esc(c.title)}</h2><p>${esc(c.why)}</p><p><b>Works with:</b> ${esc(c.tools)}</p>`+(soon.length?`<p><b>${soon[0].length==='Filming next'?'Filming next, with voice':'Coming later, with voice'}:</b> ${soon.map(x=>esc(x.title)).join(' · ')}</p>`:'');
 $('chapter-'+v.ch).open=true;
 document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===cur));
 const m=$('stage').firstChild,go=()=>{$('cover').remove();m.controls=true;m.play().catch(()=>{});m.focus({preventScroll:true})};
+if(!v.clip){if(play&&($('stage').getBoundingClientRect().top<0||innerWidth<941))$('stage').scrollIntoView({block:'start'});return}
 $('cover').onclick=go;
 if(play){go();if($('stage').getBoundingClientRect().top<0||innerWidth<941)$('stage').scrollIntoView({block:'start'})}};
 document.querySelector('main').onclick=e=>{const s=e.target.closest('summary');if(s&&!s.parentNode.open){e.preventDefault();const id=s.parentNode.id;show(P.find(v=>v.ch==id.slice(8)).id);history.replaceState(null,'','#'+id);s.scrollIntoView({block:'nearest'});return}
@@ -98,4 +103,5 @@ for(const k of ['mouseover','focusin','click'])year.addEventListener(k,open);
 year.addEventListener('mouseleave',hide);year.addEventListener('focusout',hide);year.addEventListener('scroll',hide);addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 const from=()=>{const h=location.hash.slice(1),c=/^chapter-(\d)$/.exec(h);show(c?P.find(v=>v.ch==c[1])?.id:h)};
 addEventListener('hashchange',from);from();
+if(/^#chapter-\d$/.test(location.hash)&&innerWidth>940)addEventListener('load',()=>setTimeout(()=>scrollTo(0,0)));
 }</script></body></html>

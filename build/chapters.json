@@ -54,31 +54,73 @@
       "lessons": [
         {
           "title": "Sign-In With OIDC And PKCE",
-          "line": "Set up sign-in for an app, and fix one that broke."
+          "line": "Set up sign-in for an app, and fix one that broke.",
+          "story": "The hospital is moving its apps to one work sign-in. Some are new and need setting up. Some worked yesterday and don't today.",
+          "hook": [
+            "It worked yesterday.",
+            "Now nobody can sign in."
+          ],
+          "thumb": "2-1"
         },
         {
           "title": "Who Gets Into An App",
-          "line": "Assignment, guests, app roles and group claims."
+          "line": "Assignment, guests, app roles and group claims.",
+          "story": "Everyone has a work account, but not everyone belongs in every app. Nurses get locked out, admins show up as viewers, and one app is about to hold salaries.",
+          "hook": [
+            "She works here.",
+            "Why can't she get in?"
+          ],
+          "thumb": "2-2"
         },
         {
           "title": "API Access With OAuth 2.0",
-          "line": "An app calls another app with nobody signed in."
+          "line": "An app calls another app with nobody signed in.",
+          "story": "Overnight, programs read lab results and supply counts with nobody signed in. The API has to decide which ones get in.",
+          "hook": [
+            "Nobody's signed in.",
+            "So who's asking?"
+          ],
+          "thumb": "2-3"
         },
         {
           "title": "Secrets And Certificates",
-          "line": "How an app proves who it is, and what to do before that proof runs out."
+          "line": "How an app proves who it is, and what to do before that proof runs out.",
+          "story": "Apps prove who they are with secrets and certificates, and those run out. Someone has to know which ones, and swap them without stopping the work.",
+          "hook": [
+            "The key expires.",
+            "Who noticed?"
+          ],
+          "thumb": "2-4"
         },
         {
           "title": "Phishing, Consent And Stolen Tokens",
-          "line": "What an attacker gets, and how to take it away."
+          "line": "What an attacker gets, and how to take it away.",
+          "story": "Apps ask staff for access to their data, and some of them are traps. Someone has to decide which ones get a yes.",
+          "hook": [
+            "She tapped Accept.",
+            "Who did she let in?"
+          ],
+          "thumb": "2-5"
         },
         {
           "title": "SAML, Okta And SCIM",
-          "line": "The other ways companies connect their apps."
+          "line": "The other ways companies connect their apps.",
+          "story": "The hospital keeps buying apps, and they don't all connect the same way. Staff should still use the same work account.",
+          "hook": [
+            "New app. Same staff.",
+            "Why won't it connect?"
+          ],
+          "thumb": "2-6"
         },
         {
           "title": "Move An App From Okta To Entra",
-          "line": "Test it, switch it, and keep a way back."
+          "line": "Test it, switch it, and keep a way back.",
+          "story": "A clinic the hospital bought still signs in through Okta. Its lab results app has to move without locking anyone out.",
+          "hook": [
+            "We switch Saturday.",
+            "What if it breaks?"
+          ],
+          "thumb": "2-7"
         }
       ],
       "code": [
@@ -101,10 +143,7 @@
       ],
       "why": "One sign-in is easier for staff, and it's one place to shut off. When it fails, the error says where to look: the app, the person or the token.",
       "tools": "Entra ID, Okta, AWS, Grafana",
-      "first_run_ids": [
-        "22",
-        "23"
-      ]
+      "first_run_ids": []
     },
     {
       "n": 3,
@@ -424,20 +463,6 @@
       "length": "0:55",
       "text": "The code in VS Code, the GitHub Actions runs, the pull requests, and the approval before each apply.",
       "clip": "N17-close-vscode-github"
-    },
-    {
-      "id": "22-move-an-app-from-ad-fs",
-      "title": "Move An App From AD FS",
-      "length": "1:02",
-      "text": "One app moves from AD FS, an older sign-in server, to Entra. The build and the tests are complete. The cut-over did not run.",
-      "clip": "N13-adfs-to-entra"
-    },
-    {
-      "id": "23-move-the-clinic-from-okta",
-      "title": "Move The Clinic From Okta",
-      "length": "1:19",
-      "text": "The hospital bought a clinic with three apps in Okta. One app moved to Entra, with a timed rollback. A tracker from live reads shows why the other two did not move.",
-      "clip": "N14-okta"
     }
   ]
 }
