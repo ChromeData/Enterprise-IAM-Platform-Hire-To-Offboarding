@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Short videos of a hospital identity platform on Microsoft Entra ID: joiner-mover-leaver, Conditional Access, PIM, PAM, OIDC, Sentinel, Terraform.">
+<meta name="description" content="A hospital identity platform on Microsoft Entra ID: joiner-mover-leaver, SSO with OIDC and SAML, PIM and PAM, access governance, Conditional Access, Sentinel, Terraform.">
 <meta property="og:title" content="Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding">
 <meta property="og:description" content="Built with Terraform on Microsoft Entra ID. HR adds or ends an employee, and access updates across Active Directory, Entra, AWS and ServiceNow with no ticket.">
 <meta property="og:image" content="https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/player.png">
@@ -29,11 +29,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items
 .cover i{width:56px;height:56px;border-radius:50%;background:#0e1a13;display:grid;place-items:center}
 .cover i::after{content:"";border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#b8f0cf;margin-left:5px}
 .cover:hover i{transform:scale(1.06)}
-.parts{position:absolute;inset:0;overflow:auto;padding:clamp(18px,3.5vw,48px);display:grid;align-content:center;gap:clamp(8px,1.5vw,16px)}
-.parts div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 20px}
-.parts span{color:#b9b8b2}
 h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:20px 0 6px}
 #text{margin:0 0 12px;font-size:17px;max-width:66ch}
+#four{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0 0 12px;max-width:72ch}#four dt{font-weight:700}#four dd{margin:0}
 #links{display:flex;flex-wrap:wrap;gap:4px 22px}
 #links a{padding:10px 0;font-weight:700}
 aside label{display:block;font-weight:700;margin-bottom:6px}
@@ -41,33 +39,34 @@ select{width:100%;height:46px;font:inherit;font-weight:500;padding:0 12px;backgr
 #list{margin-top:10px;overflow-y:auto}
 h3{font-size:14px;color:var(--soft);font-weight:500;margin:0;padding:16px 12px 6px}
 #list button{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:start;font:inherit;font-weight:500;line-height:1.3;color:inherit;background:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
-#list button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#list button:disabled{cursor:default;color:var(--soft)}#list button:disabled small{opacity:1}
+#list button:enabled:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 #list button[aria-current=true]{background:var(--on);color:var(--onink);font-weight:700}
 #list small{flex:none;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.75}
 :focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
-@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);gap:20px}#list{max-height:none!important}.parts div{grid-template-columns:1fr}}
-@media(max-width:600px){.parts span{display:none}}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);gap:20px}#list{max-height:none!important}#four{grid-template-columns:1fr;gap:0}#four dd{margin-bottom:10px}}
 </style></head><body><div class="wrap">
 <header><div><h1>Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding</h1>
-<p>Built with Terraform on Microsoft Entra ID. HR adds or ends an employee, and access updates across Active Directory, Entra, AWS and ServiceNow with no ticket. The company is a made-up hospital. {{COUNT}} short videos, {{MINS}} minutes in all.</p></div>
-<nav><a href="https://github.com/ChromeData/contoso-health-identity-lab">Code on GitHub</a></nav></header>
-<main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><div id="links"></div></section>
-<aside><label for="topic">Topic</label><select id="topic"></select><div id="list"></div></aside></main></div>
+<p>Built with Terraform on Microsoft Entra ID. HR adds or ends an employee, and access updates across Active Directory, Entra, AWS and ServiceNow with no ticket. The company is a made-up hospital. {{CHAPTERS}} chapters, {{LESSONS}} lessons. I'm filming new videos now, talking through each one.</p></div>
+<nav><a href="https://github.com/ChromeData/Enterprise-IAM-Platform-Hire-To-Offboarding">Code on GitHub</a></nav></header>
+<main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><dl id="four"></dl><div id="links"></div></section>
+<aside><label for="topic">Chapter</label><select id="topic"></select><div id="list"></div></aside></main></div>
 <script>{
 const V=/*DATA*/[],$=i=>document.getElementById(i),G=[...new Set(V.map(v=>v.group))];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-$('topic').innerHTML='<option value="">All topics</option>'+G.map(g=>`<option>${esc(g)}</option>`).join('');
+$('topic').innerHTML='<option value="">All chapters</option>'+G.map(g=>`<option>${esc(g)}</option>`).join('');
 let cur;
-const list=()=>{const t=$('topic').value;$('list').innerHTML=G.filter(g=>!t||g===t).map(g=>`<h3>${esc(g)}</h3>`+V.filter(v=>v.group===g).map(v=>`<button data-id="${v.id}" aria-current="${v.id===cur}"><span>${esc(v.title)}</span><small>${v.length}</small></button>`).join('')).join('')};
-const show=(id,play)=>{const v=V.find(x=>x.id===id||id==='oidc'&&x.id.startsWith('oidc-'))||V.find(x=>x.id==='06-the-employee-leaves');cur=v.id;
-$('stage').innerHTML=v.clip?`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover" id="cover"><b>${esc(v.title)}</b><span><i></i>Play, ${v.length}</span></button>`:`<div class="parts">${v.parts.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div>`;
+const list=()=>{const t=$('topic').value;$('list').innerHTML=G.filter(g=>!t||g===t).map(g=>`<h3>${esc(g)}</h3>`+V.filter(v=>v.group===g).map(v=>`<button data-id="${v.id}"${v.clip?'':' disabled'} aria-current="${v.id===cur}"><span>${esc(v.title)}</span><small>${v.length}</small></button>`).join('')).join('')};
+const show=(id,play)=>{const v=V.find(x=>x.id===id&&x.clip)||V.find(x=>x.four)||V.find(x=>x.id==='06-the-employee-leaves');cur=v.id;
+$('stage').innerHTML=`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover" id="cover"><b>${esc(v.title)}</b><span><i></i>Play, ${v.length}</span></button>`;
 $('title').textContent=v.title;$('text').textContent=v.text;
-$('links').innerHTML=v.links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('');
+$('four').innerHTML=(v.four||[]).map((x,i)=>`<dt>${['What They Asked','What I Found','What I Did','How I Know It Worked'][i]}</dt><dd>${esc(x)}</dd>`).join('');
+$('links').innerHTML=v.code?`<a href="${esc(v.code)}">See The Code</a>`:'';
 document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===cur));
 const m=$('stage').firstChild,go=()=>{$('cover').remove();m.controls=true;m.play().catch(()=>{});m.focus()};
-if(v.clip)$('cover').onclick=go;
-if(play&&v.clip){go();if(innerWidth<941)$('stage').scrollIntoView({block:'start'})}};
-$('topic').onchange=()=>{list();const t=$('topic').value;if(t)show(V.find(v=>v.group===t).id)};
+$('cover').onclick=go;
+if(play){go();if(innerWidth<941)$('stage').scrollIntoView({block:'start'})}};
+$('topic').onchange=()=>{list();const t=$('topic').value;const v=t&&V.find(v=>v.group===t&&v.clip);if(v)show(v.id)};
 $('list').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.id,true);history.replaceState(null,'','#'+b.dataset.id)}};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 const fit=()=>{const a=$('list').getBoundingClientRect().top,s=$('stage').getBoundingClientRect();$('list').style.maxHeight=Math.max(360,s.bottom-a)+'px'};
