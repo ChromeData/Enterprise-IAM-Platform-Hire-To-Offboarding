@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A hospital identity platform on Microsoft Entra ID: joiner-mover-leaver, SSO with OIDC and SAML, PIM and PAM, access governance, Conditional Access, Sentinel, Terraform.">
+<meta name="description" content="Michael Williams, IAM and PAM. A hybrid identity platform on Microsoft Entra ID: joiner-mover-leaver, SSO with OIDC and SAML, PIM and PAM, access governance, Conditional Access, Sentinel, Terraform.">
 <meta property="og:title" content="Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding">
-<meta property="og:description" content="See what happens to someone's access when they're hired, change jobs or leave, in a working identity lab.">
+<meta property="og:description" content="A hybrid identity platform for a simulated hospital. Each video takes one ticket: what broke, how I fixed it, and the proof it worked.">
 <meta property="og:image" content="https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/player.jpg">
 <meta property="og:url" content="https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap">
@@ -21,7 +21,7 @@ header nav{display:flex;gap:20px}
 a{color:inherit;text-underline-offset:3px}
 header nav a,footer a{font-weight:700;padding:10px 0;display:inline-flex;align-items:center;gap:8px}
 header nav svg,footer svg{width:20px;height:20px;fill:currentColor;flex:none}
-footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between}footer nav{display:flex;flex-wrap:wrap;gap:0 28px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between}footer nav{display:flex;flex-wrap:wrap;gap:0 28px}footer p{margin:4px 0 0;color:var(--soft);font-size:15px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}
 .stage{background:#0b0b0b;color:#f3f2ee;border-radius:10px;overflow:hidden;aspect-ratio:1920/1278;position:relative}
 .stage video{width:100%;height:100%;display:block}
@@ -30,10 +30,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items
 .cover span{display:flex;align-items:center;gap:14px;font-weight:700}
 .cover i{width:56px;height:56px;border-radius:50%;background:#0e1a13;display:grid;place-items:center}
 .cover i::after{content:"";border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#b8f0cf;margin-left:5px}
-.pic{background:#050706 center/cover;color:#fff;align-content:center}.stage{container-type:inline-size}.cover.pic{padding:5cqw;gap:3cqw}.pic b{max-width:43cqw;font-size:7cqw;text-wrap:wrap}.pic span{font-size:max(13px,2cqw)}.pic em{display:block;font-style:normal;color:#8ff0bd}.pic i{background:#8ff0bd}.pic i::after{border-left-color:#0e1a13}div.cover{cursor:default}div.cover span{justify-self:start;border:2px solid #8ff0bd;border-radius:99px;padding:4px 16px;color:#8ff0bd}
+.pic{background:#050706 center/cover;color:#fff;align-content:center}.stage{container-type:inline-size}.cover.pic{padding:5cqw;gap:3cqw}.pic b{max-width:40cqw;font-size:5.6cqw;text-wrap:wrap}.pic span{font-size:max(13px,2cqw)}.pic em{display:block;font-style:normal;color:#8ff0bd}.pic i{background:#8ff0bd}.pic i::after{border-left-color:#0e1a13}div.cover{cursor:default}div.cover span{justify-self:start;border:2px solid #8ff0bd;border-radius:99px;padding:4px 16px;color:#8ff0bd}
 .cover:hover i{transform:scale(1.06)}
 h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:20px 0 6px}
-#text{margin:0 0 12px;font-size:17px;max-width:66ch}
+#text,#show{margin:0 0 12px;font-size:17px;max-width:66ch}#show{font-weight:700}
 #four{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0 0 12px;max-width:72ch}#four dt{font-weight:700}#four dd{margin:0}
 #links{display:flex;flex-wrap:wrap;gap:4px 22px}
 #links a{padding:10px 0;font-weight:700}
@@ -60,21 +60,21 @@ rect[data-d]{cursor:pointer}rect[data-d]:hover,rect[data-d]:focus{outline:2px so
 #tip{position:absolute;width:max-content;max-width:min(360px,100%);background:var(--on);color:var(--onink);border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.35;pointer-events:none;z-index:1}
 #tip b{display:block}#tip span{display:block;margin-top:6px;font-weight:700}#tip ul{margin:2px 0 0;padding-left:16px}
 :focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
-@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);gap:20px}#four{grid-template-columns:1fr;gap:0}#four dd{margin-bottom:10px}}
+@media(max-width:940px){.pic b{font-size:6.6cqw}main{grid-template-columns:minmax(0,1fr);gap:20px}#four{grid-template-columns:1fr;gap:0}#four dd{margin-bottom:10px}}
 /* Wide screens: the whole page fits in one view, and the contact details sit beside the squares. */
-@media(min-width:1260px){.wrap{padding-block:20px 16px}header{margin-bottom:16px;flex-wrap:nowrap}header p{max-width:none;text-wrap:balance}header nav{flex:none}header nav a{padding:0}
-h2{margin-top:14px}#text,#about p{max-width:none;margin-bottom:8px}#links button,#links a{padding:4px 0}
-.end{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+@media(min-width:1260px){.wrap{max-width:1160px;padding:32px 40px 24px}h1{font-size:32px}h2{font-size:22px}main{grid-template-columns:minmax(0,1fr) 320px}body,#text,#show,#about p{font-size:15px}.year svg{width:100%;height:auto}header{margin-bottom:16px;flex-wrap:nowrap}header p{max-width:none;text-wrap:balance}header nav{flex:none}header nav a{padding:0}
+h2{margin-top:14px}#text,#show,#about p{max-width:none;margin-bottom:8px}#links button,#links a{padding:4px 0}
+.end{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
 #activity{margin:0;border:0;padding:0}#activity p{margin-bottom:6px}
-footer{margin:0;border:0;padding:0;display:block}footer b{font-size:20px;line-height:1.15}footer nav{margin-top:8px;flex-direction:column;align-items:start}footer a{padding:7px 0}}
+footer{margin:0;border:0;padding:0;display:block}footer b{font-size:20px;line-height:1.15}footer p{line-height:1.4}footer nav{margin-top:4px;gap:0 24px}footer a{padding:5px 0}#links button,#links a{padding:0}#text,#show,#about p{margin-bottom:5px}}
 </style></head><body><div class="wrap">
 <header><div><h1>Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding</h1>
-<p>See what happens to someone's access when they're hired, change jobs or leave. It's a working lab for a made-up hospital. I'm filming a video for each topic, and none are up yet.</p></div>
+<p>I'm Michael. This is a hybrid identity platform I designed for a simulated hospital: Active Directory on-site, synced to Microsoft Entra ID, with everything else connected to that. Each video takes one ticket: what broke, how I fixed it, and the proof it worked.</p></div>
 <nav><a href="https://github.com/ChromeData/Enterprise-IAM-Platform-Hire-To-Offboarding"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code on GitHub</a></nav></header>
-<main><section><div class="stage" id="stage"></div><div id="words"><h2 id="title"></h2><p id="text"></p><div id="about"></div><dl id="four"></dl><div id="links"></div></div></section>
+<main><section><div class="stage" id="stage"></div><div id="words"><h2 id="title"></h2><p id="text"></p><p id="show"></p><div id="about"></div><dl id="four"></dl><div id="links"></div></div></section>
 <aside aria-label="Chapters" id="list"></aside></main>
 <div class="end"><section id="activity"><h2><!--COUNT--></h2><p>Each green square is a day I closed tickets in this lab. Pick one to see what I worked on.</p><div class="year" role="group" aria-label="Tickets closed by day"><!--SQUARES--></div><div id="tip" role="status" hidden></div></section>
-<footer><b>Michael Williams</b><nav aria-label="Contact"><a href="mailto:michaelladorian@outlook.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 .8.4L12 12.6 1.200 4.4A1 1 0 0 1 2 4Zm-1 2.800V19a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V6.800l-11 8.400Z"/></svg>michaelladorian@outlook.com</a><a href="https://www.linkedin.com/in/michael-williams-21938325a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><a href="https://github.com/ChromeData"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a></nav></footer></div></div>
+<footer><div><b>Michael Williams</b><p>IAM and PAM, Microsoft Entra ID<br>Certified: SC-300, Security+, Network+, AWS Machine Learning Engineer<br>Open to remote roles</p></div><nav aria-label="Contact"><a href="mailto:michaelladorian@outlook.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 .8.4L12 12.6 1.200 4.4A1 1 0 0 1 2 4Zm-1 2.800V19a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V6.800l-11 8.400Z"/></svg>michaelladorian@outlook.com</a><a href="https://www.linkedin.com/in/michael-williams-21938325a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><a href="https://github.com/ChromeData"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a></nav></footer></div></div>
 <script>{
 const V=/*DATA*/[],C=/*CHAPTERS*/[],$=i=>document.getElementById(i),P=V.filter(v=>v.clip||v.story);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
@@ -84,14 +84,14 @@ $('list').innerHTML=C.map(c=>{const m=P.filter(v=>v.ch===c.n);
 return `<details name="ch" id="chapter-${c.n}"><summary><span>${c.n}</span><span>${esc(c.title)}</span></summary><div class="in">`+part('Topics',m.map(row).join(''))+`</div></details>`}).join('');
 let cur;
 const words=v=>{const c=C.find(c=>c.n===v.ch),next=P[P.indexOf(v)+1];
-$('title').textContent=v.title;$('text').textContent=v.story||v.text;
+$('title').textContent=v.title;$('text').textContent=v.story||v.text;$('show').textContent=v.show||'';
 $('four').innerHTML=(v.four||[]).map((x,i)=>`<dt>${['What They Asked','What I Found','What I Did','How I Know It Worked'][i]}</dt><dd>${esc(x)}</dd>`).join('');
 $('links').innerHTML=(v.code?`<a href="${esc(v.code)}">See The Code</a>`:'')+(next?`<button data-id="${next.id}">Next: ${esc(next.title)}</button>`:'');
 // the chapter's own words show once, on its first topic
 $('about').innerHTML=P.find(x=>x.ch===c.n)===v?`<p>${esc(c.why)}</p><p>Works with ${esc(c.tools)}</p>`:'';};
 const show=(id,play)=>{const v=P.find(x=>x.id===id)||P.find(x=>x.four)||P[0];cur=v.id;words(v);
 const pic=v.thumb?` style="background-image:linear-gradient(90deg,#050706d9,#05070600 62%),url(thumbs/${v.thumb}.jpg)"`:'',hook=v.hook?`<b>${esc(v.hook[0])}<em>${esc(v.hook[1])}</em></b>`:`<b>${esc(v.title)}</b>`;
-$('stage').innerHTML=!v.clip?`<div class="cover pic"${pic}>${hook}<span>${v.length}</span></div>`:`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover${v.thumb?' pic':''}"${pic} id="cover">${hook}<span><i></i>Play, ${v.length}</span></button>`;
+$('stage').innerHTML=!v.clip?`<div class="cover pic"${pic}>${hook}</div>`:`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover${v.thumb?' pic':''}"${pic} id="cover">${hook}<span><i></i>Play, ${v.length}</span></button>`;
 $('chapter-'+v.ch).open=true;
 document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===cur));
 const m=$('stage').firstChild,go=()=>{$('cover').remove();m.controls=true;m.play().catch(()=>{});m.focus({preventScroll:true})};

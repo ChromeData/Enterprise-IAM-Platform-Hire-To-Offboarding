@@ -3,7 +3,7 @@ The green squares come from build/activity.json, which is made from the closed d
 
 To open a lesson, give it: "clip" (file name in videos/, no extension), "length" ("6:10"), and four lines:
 "asked", "found", "did", "proof". Optional "code": a folder in this repo. Without a clip a lesson can't be clicked.
-A lesson with a "story" opens without a video too: it shows a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), and the story. The list on the right counts the tickets still to do on that topic, from build/todo.json.
+A lesson with a "story" and "show" (what the video shows) opens without a video too. The list counts the tickets still to do, from build/todo.json. It has a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), and the story.
 Each chapter also has "why" and "tools" (shown on its first topic only).
 """
 import datetime as dt, html, io, json, os
@@ -45,15 +45,13 @@ for c in d["chapters"]:
         r = dict(id=f"{c['n']}-{i}", ch=c["n"], title=l["title"], text=l["line"], todo=todo.get(f"{c['n']}-{i}"))
         if l.get("story"):
             assert os.path.exists(at("thumbs", l["thumb"] + ".jpg")), l["thumb"]
-            r.update(story=l["story"], hook=l["hook"], thumb=l["thumb"])
+            r.update(story=l["story"], show=l["show"], hook=l["hook"], thumb=l["thumb"])
         if l.get("clip"):
             assert os.path.exists(at("videos", l["clip"] + ".mp4")) and all(l.get(k) for k in ("asked", "found", "did", "proof")), l["title"]
             r.update(clip=l["clip"], length=l["length"], four=[l["asked"], l["found"], l["did"], l["proof"]])
             if l.get("code"):
                 assert os.path.isdir(at(l["code"])), l["code"]
                 r["code"] = f"{REPO}/tree/main/{l['code']}"
-        else:
-            r["length"] = "Filming next" if c["first"] and not l.get("later") else "Coming soon"
         rows.append(r)
     chapters.append(dict(n=c["n"], title=c["title"], line=c["line"], why=c["why"], tools=c["tools"]))
 n = sum(len(c["lessons"]) for c in d["chapters"])
@@ -67,19 +65,38 @@ write(t, "index.html")
 for c in d["chapters"]:
     for k in c["code"]:
         assert os.path.isdir(at("chapters", f"{c['n']}-{c['slug']}", k["folder"])), k
-seen = "\n".join(f"- **{c['title']}.** {c['line']}" for c in d["chapters"])
+seen = "\n".join(f"- **{c['title']}:** {c['github']}. *{c['tools']}*" for c in d["chapters"])
 code = "\n".join(f"- [{k['title']}](chapters/{c['n']}-{c['slug']}/{k['folder']})" for c in d["chapters"] for k in c["code"])
 write(f"""# {NAME}
 
-[![She quit. Still has access? Open the lab.](player.jpg)]({SITE})
+[![She quit. Still has access? Watch the lab.](player.jpg)]({SITE})
 
-A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, Active Directory, AWS, Okta, ServiceNow and **Terraform**. Each topic is a problem the hospital has.
+**[▶ Watch the lab]({SITE})**
 
-**[Open the lab]({SITE})**
+**Michael Williams** · Identity And Access Management (IAM) · Privileged Access (PAM) · **Open to remote roles**
+
+**Certified:** SC-300 · Security+ · Network+ · AWS Machine Learning Engineer
+
+[LinkedIn](https://www.linkedin.com/in/michael-williams-21938325a) · [michaelladorian@outlook.com](mailto:michaelladorian@outlook.com)
+
+## The Lab
+
+I'm Michael. This is a hybrid identity platform I designed for a simulated hospital. The core is **Active Directory** on-site, synced to **Microsoft Entra ID** in the cloud. Everything else connects to that.
+
+It's a video series. Each video takes one ticket: what broke, how I fixed it, and the proof it worked.
+
+## Results From The Lab
+
+- **A leaver's access, shut off:** Active Directory in 7 seconds, Entra ID in under 3 minutes, AWS in 9 minutes.
+- **Users covered by an enforced MFA policy:** from 0% to 100%.
 
 ## What You'll See
 
 {seen}
+
+## The Code
+
+{code}
 
 ## Ticket Activity
 
@@ -87,12 +104,8 @@ A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, 
 
 [![{count}](activity.svg)]({SITE}#activity)
 
-## The Code
+## How I Built It
 
-{code}
-
-## Where It Stands
-
-I'm filming a video for each topic, talking through the work. None are up yet. I built the lab with an AI coding assistant, and I made the design decisions.
+I made the design decisions and built it with an AI coding assistant.
 """, "README.md")
 print(len(d["chapters"]), "chapters,", n, "lessons,", sum("four" in r for r in rows), "open")

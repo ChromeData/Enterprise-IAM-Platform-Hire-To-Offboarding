@@ -1,413 +1,449 @@
 {
-  "chapters": [
+ "chapters": [
+  {
+   "n": 1,
+   "slug": "joiner-mover-leaver",
+   "title": "Joiner, Mover, Leaver",
+   "first": true,
+   "line": "What happens to someone's access when they're hired, change jobs or leave.",
+   "lessons": [
     {
-      "n": 1,
-      "slug": "joiner-mover-leaver",
-      "title": "Joiner, Mover, Leaver",
-      "first": true,
-      "line": "What happens to someone's access when they're hired, change jobs or leave.",
-      "lessons": [
-        {
-          "title": "New Hire",
-          "line": "HR adds a person, and their accounts get made.",
-          "story": "A new nurse starts Monday. Her accounts have to be there when she walks in.",
-          "hook": [
-            "She starts Monday.",
-            "Is anything ready?"
-          ],
-          "thumb": "1-1"
-        },
-        {
-          "title": "Access On Day One",
-          "line": "Their job title decides which apps they get.",
-          "story": "New staff should open their laptop and find the right apps waiting. Sometimes the apps never show up, and somebody has to find out why.",
-          "hook": [
-            "It's day one.",
-            "Where are his apps?"
-          ],
-          "thumb": "1-2"
-        },
-        {
-          "title": "Request More Access",
-          "line": "A nurse asks, her manager decides, and the access ends on a date.",
-          "story": "A nurse needs one more app for a while. The right person has to decide, and the access has to end when the need does.",
-          "hook": [
-            "She asked Tuesday.",
-            "Who says yes?"
-          ],
-          "thumb": "1-3"
-        },
-        {
-          "title": "Job Change",
-          "line": "New access arrives, and the old access goes away.",
-          "story": "People move between departments. The new job needs new access, and the old access shouldn't come along.",
-          "hook": [
-            "He changed jobs.",
-            "What did he keep?"
-          ],
-          "thumb": "1-4"
-        },
-        {
-          "title": "Leaver",
-          "line": "Every account is shut off, and every session ends.",
-          "story": "Someone's last day was yesterday. Every account has to be off, and every place they're still signed in has to close.",
-          "hook": [
-            "He quit.",
-            "Still has access?"
-          ],
-          "thumb": "1-5"
-        }
-      ],
-      "code": [
-        {
-          "folder": "access-packages",
-          "title": "Access packages in Terraform"
-        }
-      ],
-      "why": "HR makes one change, and the accounts, apps and sign-outs follow. When this breaks, a new nurse can't work, or someone who left can still get in.",
-      "tools": "Entra ID, Active Directory, ServiceNow, AWS"
+     "title": "New Hire",
+     "line": "HR adds a person, and their accounts get made.",
+     "story": "A new nurse starts Monday. Her accounts have to be there when she walks in.",
+     "hook": [
+      "She starts Monday.",
+      "Is anything ready?"
+     ],
+     "thumb": "1-1",
+     "show": "I turn one HR record into an Active Directory account, a cloud account and the right groups before her first day."
     },
     {
-      "n": 2,
-      "slug": "single-sign-on",
-      "title": "Single Sign-On: OIDC, OAuth 2.0 And SAML",
-      "first": true,
-      "line": "One work sign-in for every app, and what to check when it breaks.",
-      "lessons": [
-        {
-          "title": "Sign-In With OIDC And PKCE",
-          "line": "Set up sign-in for an app, and fix one that broke.",
-          "story": "The hospital is moving its apps to one work sign-in. Some are new and need setting up. Some worked yesterday and don't today.",
-          "hook": [
-            "It worked yesterday.",
-            "Now nobody can sign in."
-          ],
-          "thumb": "2-1"
-        },
-        {
-          "title": "Who Gets Into An App",
-          "line": "Assignment, guests, app roles and group claims.",
-          "story": "Everyone has a work account, but not everyone belongs in every app. Nurses get locked out, admins show up as viewers, and one app is about to hold salaries.",
-          "hook": [
-            "She works here.",
-            "Why can't she get in?"
-          ],
-          "thumb": "2-2"
-        },
-        {
-          "title": "API Access With OAuth 2.0",
-          "line": "An app calls another app with nobody signed in.",
-          "story": "Overnight, programs read lab results and supply counts with nobody signed in. The API has to decide which ones get in.",
-          "hook": [
-            "Nobody's signed in.",
-            "So who's asking?"
-          ],
-          "thumb": "2-3"
-        },
-        {
-          "title": "Secrets And Certificates",
-          "line": "How an app proves who it is, and what to do before that proof runs out.",
-          "story": "Apps prove who they are with secrets and certificates, and those run out. Someone has to know which ones, and swap them without stopping the work.",
-          "hook": [
-            "The key expires.",
-            "Who noticed?"
-          ],
-          "thumb": "2-4"
-        },
-        {
-          "title": "Phishing, Consent And Stolen Tokens",
-          "line": "What an attacker gets, and how to take it away.",
-          "story": "Apps ask staff for access to their data, and some of them are traps. Someone has to decide which ones get a yes.",
-          "hook": [
-            "She tapped Accept.",
-            "Who did she let in?"
-          ],
-          "thumb": "2-5"
-        },
-        {
-          "title": "SAML, Okta And SCIM",
-          "line": "The other ways companies connect their apps.",
-          "story": "The hospital keeps buying apps, and they don't all connect the same way. Staff should still use the same work account.",
-          "hook": [
-            "New app. Same staff.",
-            "Why won't it connect?"
-          ],
-          "thumb": "2-6"
-        },
-        {
-          "title": "Move An App From Okta To Entra",
-          "line": "Test it, switch it, and keep a way back.",
-          "story": "A clinic the hospital bought still signs in through Okta. Its lab results app has to move without locking anyone out.",
-          "hook": [
-            "We switch Saturday.",
-            "What if it breaks?"
-          ],
-          "thumb": "2-7"
-        }
-      ],
-      "code": [
-        {
-          "folder": "grafana-oidc",
-          "title": "Grafana sign-in with OIDC"
-        },
-        {
-          "folder": "aws-oidc",
-          "title": "GitHub to AWS with no stored key"
-        },
-        {
-          "folder": "protected-api",
-          "title": "An API that checks its tokens"
-        },
-        {
-          "folder": "okta-apps",
-          "title": "The clinic's Okta apps in Terraform"
-        }
-      ],
-      "why": "One sign-in is easier for staff, and it's one place to shut off. When it fails, the error says where to look: the app, the person or the token.",
-      "tools": "Entra ID, Okta, AWS, Grafana"
+     "title": "Access On Day One",
+     "line": "Their job title decides which apps they get.",
+     "story": "New staff should open their laptop and find the right apps waiting. Sometimes the apps never show up, and somebody has to find out why.",
+     "hook": [
+      "It's day one.",
+      "Where are his apps?"
+     ],
+     "thumb": "1-2",
+     "show": "I trace why his apps never arrived, from his HR details to the group rule to the access package."
     },
     {
-      "n": 3,
-      "slug": "mfa-and-conditional-access",
-      "title": "MFA And Conditional Access",
-      "first": false,
-      "line": "The rules that decide who can sign in, from where, and with what.",
-      "lessons": [
-        {
-          "title": "Sign-In Rules And Passkeys",
-          "line": "Write a rule, try it on a few people, then turn it on.",
-          "story": "A password alone doesn't prove who's there. The hospital wants stronger sign-in without stopping a nurse in the middle of a shift.",
-          "hook": [
-            "Right password.",
-            "Right person?"
-          ],
-          "thumb": "3-1"
-        },
-        {
-          "title": "Account Recovery",
-          "line": "Help someone who lost their phone without helping an attacker.",
-          "story": "Someone calls the help desk and says their phone is gone. It might be a nurse who needs to work, or it might be an attacker.",
-          "hook": [
-            "He lost his phone.",
-            "Is it really him?"
-          ],
-          "thumb": "3-2"
-        },
-        {
-          "title": "Device Health",
-          "line": "Only a healthy work device gets in.",
-          "story": "Staff chart from home on all kinds of laptops. Only the healthy ones should reach patient records.",
-          "hook": [
-            "Her sign-in is fine.",
-            "Is her laptop?"
-          ],
-          "thumb": "3-3"
-        }
-      ],
-      "code": [],
-      "why": "A stolen password shouldn't be enough to get in. These rules ask for more when they should, without locking out a nurse in the middle of a shift.",
-      "tools": "Entra Conditional Access, passkeys, Intune"
+     "title": "Request More Access",
+     "line": "A nurse asks, her manager decides, and the access ends on a date.",
+     "story": "A nurse needs one more app for a while. The right person has to decide, and the access has to end when the need does.",
+     "hook": [
+      "She asked Tuesday.",
+      "Who says yes?"
+     ],
+     "thumb": "1-3",
+     "show": "She asks, her manager approves, and Entra takes the access back on the end date."
     },
     {
-      "n": 4,
-      "slug": "privileged-access",
-      "title": "Privileged Access: PIM And PAM",
-      "first": true,
-      "line": "Admin rights only when they're needed, with a record of who used them.",
-      "lessons": [
-        {
-          "title": "Temporary Admin Rights With PIM",
-          "line": "Ask, approve, use it, and it turns itself off.",
-          "story": "The help desk needs admin rights to do its job, but not all day. Someone asks, someone approves, and the rights turn off again.",
-          "hook": [
-            "Admin for an hour.",
-            "Then what?"
-          ],
-          "thumb": "4-1"
-        },
-        {
-          "title": "Break-Glass Accounts",
-          "line": "The emergency way in, and the alarm on it.",
-          "story": "If sign-in breaks for everyone, the hospital still needs a way in. That way in has to work, and somebody has to hear about it when it's used.",
-          "hook": [
-            "Everyone's locked out.",
-            "Who has the key?"
-          ],
-          "thumb": "4-2"
-        },
-        {
-          "title": "Password Vault And Recorded Sessions",
-          "line": "Admin passwords nobody has to know.",
-          "later": true,
-          "story": "Shared admin passwords get written down and passed around. A vault holds them, hands them out for one job, and keeps a record.",
-          "hook": [
-            "Nobody knows it.",
-            "That's the point."
-          ],
-          "thumb": "4-3"
-        },
-        {
-          "title": "Admin Access In AWS And Azure",
-          "line": "Short, narrow server access.",
-          "later": true,
-          "story": "An engineer needs to fix one server in the cloud. They should get that server, for a short time, and nothing else.",
-          "hook": [
-            "One server.",
-            "One hour."
-          ],
-          "thumb": "4-4"
-        },
-        {
-          "title": "Protect Active Directory",
-          "line": "Keep the top admin accounts off everyday computers.",
-          "later": true,
-          "story": "A few Active Directory accounts can control every computer in the hospital. They need more protection than any other account.",
-          "hook": [
-            "Lose one account.",
-            "Lose them all?"
-          ],
-          "thumb": "4-5"
-        }
-      ],
-      "code": [
-        {
-          "folder": "pim",
-          "title": "PIM roles and rules in Terraform"
-        }
-      ],
-      "why": "An admin can change almost anything, so nobody should hold that power all day. It's asked for, approved, timed and written down.",
-      "tools": "Entra PIM, Active Directory, AWS, Azure"
+     "title": "Job Change",
+     "line": "New access arrives, and the old access goes away.",
+     "story": "People move between departments. The new job needs new access, and the old access shouldn't come along.",
+     "hook": [
+      "He changed jobs.",
+      "What did he keep?"
+     ],
+     "thumb": "1-4",
+     "show": "I move someone from the ICU to Billing, and prove the ICU access is gone."
     },
     {
-      "n": 5,
-      "slug": "access-governance",
-      "title": "Access Governance",
-      "first": true,
-      "line": "Checking that people should still have what they have, and proving it.",
-      "lessons": [
-        {
-          "title": "Access Packages And Approvals",
-          "line": "Ask for access, get a decision, and lose it on a date.",
-          "story": "A department puts the access people need into one package. They ask for it, the right person approves it, and it ends on a date.",
-          "hook": [
-            "Thirty days.",
-            "Then who ends it?"
-          ],
-          "thumb": "5-1"
-        },
-        {
-          "title": "Access Reviews And Conflicts",
-          "line": "Who should keep their access, and who has two jobs they shouldn't.",
-          "story": "Access piles up, and some jobs shouldn't mix. Managers have to look at who has what and decide what stays.",
-          "hook": [
-            "One person.",
-            "Two keys too many?"
-          ],
-          "thumb": "5-2"
-        },
-        {
-          "title": "Guests And Partners",
-          "line": "Let one partner in, with an end date.",
-          "story": "Partners and vendors need to work with hospital staff. Each one gets in for a reason, with a sponsor and an end date.",
-          "hook": [
-            "He doesn't work here.",
-            "Should he get in?"
-          ],
-          "thumb": "5-3"
-        },
-        {
-          "title": "Service Accounts And AI Agents",
-          "line": "Every account that isn't a person gets an owner.",
-          "story": "Scripts, services and AI agents sign in too. When one breaks at 2 AM, somebody has to know whose it is.",
-          "hook": [
-            "It has a login.",
-            "Who answers for it?"
-          ],
-          "thumb": "5-4"
-        },
-        {
-          "title": "Audit Evidence",
-          "line": "Hand an auditor proof, not a promise.",
-          "story": "An auditor asks whether admin access was checked last quarter. The answer has to be a record they can read.",
-          "hook": [
-            "The auditor's here.",
-            "Can you prove it?"
-          ],
-          "thumb": "5-5"
-        }
-      ],
-      "code": [
-        {
-          "folder": "evidence-store",
-          "title": "Audit evidence store in Terraform"
-        }
-      ],
-      "why": "Access piles up over the years. This is how you check who still needs it, stop risky combinations, and have the answer ready for an auditor.",
-      "tools": "Entra ID Governance, ServiceNow"
-    },
-    {
-      "n": 6,
-      "slug": "detection-and-response",
-      "title": "Detection And Response",
-      "first": false,
-      "line": "Catching a bad sign-in, and shutting it down.",
-      "lessons": [
-        {
-          "title": "Investigate A Risky Sign-In",
-          "line": "Was it really them? What to check, and what to do next.",
-          "story": "An alert says someone's sign-in looks wrong. Before anyone blocks a nurse on shift, somebody has to find out what happened.",
-          "hook": [
-            "It's her account.",
-            "Was it her?"
-          ],
-          "thumb": "6-1"
-        },
-        {
-          "title": "Contain A Stolen Account",
-          "line": "A person approves, then the account is cut off.",
-          "story": "An attacker got into an account, and the password was reset. That may not be enough, so somebody has to check what's still open.",
-          "hook": [
-            "New password.",
-            "Is he out?"
-          ],
-          "thumb": "6-2"
-        }
-      ],
-      "code": [],
-      "why": "Sooner or later somebody gets tricked. The job is to notice fast, find out how far it went, and close every way back in.",
-      "tools": "Microsoft Sentinel, Splunk, Entra ID"
-    },
-    {
-      "n": 7,
-      "slug": "access-as-code",
-      "title": "Access As Code: Terraform And GitHub",
-      "first": false,
-      "line": "Changing access through a reviewed code change, not a click.",
-      "lessons": [
-        {
-          "title": "Change Access With Terraform",
-          "line": "From the change, to the review, to the approval.",
-          "story": "Access here changes through code. Someone writes the change, someone else reads it, and nothing happens until it's approved.",
-          "hook": [
-            "One line of code.",
-            "Who gets in?"
-          ],
-          "thumb": "7-1"
-        },
-        {
-          "title": "Test The Settings",
-          "line": "Catch it when somebody changes a setting by hand.",
-          "story": "Settings get changed by hand, and nobody writes it down. A test runs against the live settings and says what's different.",
-          "hook": [
-            "Somebody clicked.",
-            "What changed?"
-          ],
-          "thumb": "7-2"
-        }
-      ],
-      "code": [],
-      "why": "A change is written down, checked and approved before it touches anyone's access. If somebody changes a setting by hand, a test catches it.",
-      "tools": "Terraform, GitHub Actions"
+     "title": "Leaver",
+     "line": "Every account is shut off, and every session ends.",
+     "story": "Someone's last day was yesterday. Every account has to be off, and every place they're still signed in has to close.",
+     "hook": [
+      "He quit.",
+      "Still has access?"
+     ],
+     "thumb": "1-5",
+     "show": "I shut off every account, end every open session, and time how long it takes."
     }
-  ]
+   ],
+   "code": [
+    {
+     "folder": "access-packages",
+     "title": "Access packages in Terraform"
+    }
+   ],
+   "why": "HR makes one change, and the accounts, apps and sign-outs follow. When this breaks, a new nurse can't work, or someone who left can still get in.",
+   "tools": "Entra ID, Active Directory, ServiceNow, AWS, PowerShell",
+   "github": "accounts, apps and sign-outs that follow one HR record"
+  },
+  {
+   "n": 2,
+   "slug": "single-sign-on",
+   "title": "Single Sign-On: OIDC, OAuth 2.0 And SAML",
+   "first": true,
+   "line": "One work sign-in for every app, and what to check when it breaks.",
+   "lessons": [
+    {
+     "title": "Sign-In With OIDC And PKCE",
+     "line": "Set up sign-in for an app, and fix one that broke.",
+     "story": "The hospital is moving its apps to one work sign-in. Some are new and need setting up. Some worked yesterday and don't today.",
+     "hook": [
+      "It worked yesterday.",
+      "Now nobody can sign in."
+     ],
+     "thumb": "2-1",
+     "show": "I register an app, set its redirect URI, and use the error code to find what broke."
+    },
+    {
+     "title": "Who Gets Into An App",
+     "line": "Assignment, guests, app roles and group claims.",
+     "story": "Everyone has a work account, but not everyone belongs in every app. Nurses get locked out, admins show up as viewers, and one app is about to hold salaries.",
+     "hook": [
+      "She works here.",
+      "Why can't she get in?"
+     ],
+     "thumb": "2-2",
+     "show": "I control who gets in with assignment, app roles and group claims, then prove who was stopped."
+    },
+    {
+     "title": "API Access With OAuth 2.0",
+     "line": "An app calls another app with nobody signed in.",
+     "story": "Overnight, programs read lab results and supply counts with nobody signed in. The API has to decide which ones get in.",
+     "hook": [
+      "Nobody's signed in.",
+      "So who's asking?"
+     ],
+     "thumb": "2-3",
+     "show": "I follow a client credentials token from the app to the API, and check its audience and its role."
+    },
+    {
+     "title": "Secrets And Certificates",
+     "line": "How an app proves who it is, and what to do before that proof runs out.",
+     "story": "Apps prove who they are with secrets and certificates, and those run out. Someone has to know which ones, and swap them without stopping the work.",
+     "hook": [
+      "The key expires.",
+      "Who noticed?"
+     ],
+     "thumb": "2-4",
+     "show": "I find what expires, swap the certificate with no downtime, and replace a stored secret with a federated credential."
+    },
+    {
+     "title": "Phishing, Consent And Stolen Tokens",
+     "line": "What an attacker gets, and how to take it away.",
+     "story": "Apps ask staff for access to their data, and some of them are traps. Someone has to decide which ones get a yes.",
+     "hook": [
+      "She tapped Accept.",
+      "Who did she let in?"
+     ],
+     "thumb": "2-5",
+     "show": "I read what an app is really asking for, remove the consent, and cut off the stolen tokens."
+    },
+    {
+     "title": "SAML, Okta And SCIM",
+     "line": "The other ways companies connect their apps.",
+     "story": "The hospital keeps buying apps, and they don't all connect the same way. Staff should still use the same work account.",
+     "hook": [
+      "New app. Same staff.",
+      "Why won't it connect?"
+     ],
+     "thumb": "2-6",
+     "show": "I fix a SAML sign-in from its error, and let SCIM create and remove the accounts."
+    },
+    {
+     "title": "Move An App From Okta To Entra",
+     "line": "Test it, switch it, and keep a way back.",
+     "story": "A clinic the hospital bought still signs in through Okta. Its lab results app has to move without locking anyone out.",
+     "hook": [
+      "We switch Saturday.",
+      "What if it breaks?"
+     ],
+     "thumb": "2-7",
+     "show": "I run both sign-ins side by side, move the app, and keep a way back."
+    }
+   ],
+   "code": [
+    {
+     "folder": "grafana-oidc",
+     "title": "Grafana sign-in with OIDC"
+    },
+    {
+     "folder": "aws-oidc",
+     "title": "GitHub to AWS with no stored key"
+    },
+    {
+     "folder": "protected-api",
+     "title": "An API that checks its tokens"
+    },
+    {
+     "folder": "okta-apps",
+     "title": "The clinic's Okta apps in Terraform"
+    }
+   ],
+   "why": "One sign-in is easier for staff, and it's one place to shut off. When it fails, the error says where to look: the app, the person or the token.",
+   "tools": "Entra ID, Okta, AWS, Grafana, Docker",
+   "github": "one work account for every app: OIDC with PKCE, OAuth 2.0 tokens, SAML, SCIM, and moving an app from Okta"
+  },
+  {
+   "n": 3,
+   "slug": "mfa-and-conditional-access",
+   "title": "MFA And Conditional Access",
+   "first": false,
+   "line": "The rules that decide who can sign in, from where, and with what.",
+   "lessons": [
+    {
+     "title": "Sign-In Rules And Passkeys",
+     "line": "Write a rule, try it on a few people, then turn it on.",
+     "story": "A password alone doesn't prove who's there. The hospital wants stronger sign-in without stopping a nurse in the middle of a shift.",
+     "hook": [
+      "Right password.",
+      "Right person?"
+     ],
+     "thumb": "3-1",
+     "show": "I write a Conditional Access policy, test it in report-only, then turn on passkeys."
+    },
+    {
+     "title": "Account Recovery",
+     "line": "Help someone who lost their phone without helping an attacker.",
+     "story": "Someone calls the help desk and says their phone is gone. It might be a nurse who needs to work, or it might be an attacker.",
+     "hook": [
+      "He lost his phone.",
+      "Is it really him?"
+     ],
+     "thumb": "3-2",
+     "show": "I check who's really calling, then give a Temporary Access Pass that runs out."
+    },
+    {
+     "title": "Device Health",
+     "line": "Only a healthy work device gets in.",
+     "story": "Staff chart from home on all kinds of laptops. Only the healthy ones should reach patient records.",
+     "hook": [
+      "Her sign-in is fine.",
+      "Is her laptop?"
+     ],
+     "thumb": "3-3",
+     "show": "I use Intune to say which laptops are healthy, and Conditional Access to stop the rest."
+    }
+   ],
+   "code": [],
+   "why": "A stolen password shouldn't be enough to get in. These rules ask for more when they should, without locking out a nurse in the middle of a shift.",
+   "tools": "Entra ID, Intune",
+   "github": "Conditional Access policies, passkeys, account recovery and device health"
+  },
+  {
+   "n": 4,
+   "slug": "privileged-access",
+   "title": "Privileged Access: PIM And PAM",
+   "first": true,
+   "line": "Admin rights only when they're needed, with a record of who used them.",
+   "lessons": [
+    {
+     "title": "Temporary Admin Rights With PIM",
+     "line": "Ask, approve, use it, and it turns itself off.",
+     "story": "The help desk needs admin rights to do its job, but not all day. Someone asks, someone approves, and the rights turn off again.",
+     "hook": [
+      "Admin for an hour.",
+      "Then what?"
+     ],
+     "thumb": "4-1",
+     "show": "I replace standing admin rights with PIM: a reason, an approval, a time limit and a log."
+    },
+    {
+     "title": "Break-Glass Accounts",
+     "line": "The emergency way in, and the alarm on it.",
+     "story": "If sign-in breaks for everyone, the hospital still needs a way in. That way in has to work, and somebody has to hear about it when it's used.",
+     "hook": [
+      "Everyone's locked out.",
+      "Who has the key?"
+     ],
+     "thumb": "4-2",
+     "show": "I test the emergency account, and prove the alert goes off when it's used."
+    },
+    {
+     "title": "Password Vault And Recorded Sessions",
+     "line": "Admin passwords nobody has to know.",
+     "later": true,
+     "story": "Shared admin passwords get written down and passed around. A vault holds them, hands them out for one job, and keeps a record.",
+     "hook": [
+      "Nobody knows it.",
+      "That's the point."
+     ],
+     "thumb": "4-3",
+     "show": "I check out an admin account from Delinea and HashiCorp Vault, use it, and change the password after."
+    },
+    {
+     "title": "Admin Access In AWS And Azure",
+     "line": "Short, narrow server access.",
+     "later": true,
+     "story": "An engineer needs to fix one server in the cloud. They should get that server, for a short time, and nothing else.",
+     "hook": [
+      "One server.",
+      "One hour."
+     ],
+     "thumb": "4-4",
+     "show": "I give an engineer one server, for one hour, with no standing key."
+    },
+    {
+     "title": "Protect Active Directory",
+     "line": "Keep the top admin accounts off everyday computers.",
+     "later": true,
+     "story": "A few Active Directory accounts can control every computer in the hospital. They need more protection than any other account.",
+     "hook": [
+      "Lose one account.",
+      "Lose them all?"
+     ],
+     "thumb": "4-5",
+     "show": "I tier the admin accounts, and find the service accounts an attacker would go for first."
+    }
+   ],
+   "code": [
+    {
+     "folder": "pim",
+     "title": "PIM roles and rules in Terraform"
+    }
+   ],
+   "why": "An admin can change almost anything, so nobody should hold that power all day. It's asked for, approved, timed and written down.",
+   "tools": "Entra PIM, Delinea Secret Server, HashiCorp Vault, Active Directory, AWS, Azure",
+   "github": "admin rights that expire, break-glass accounts, and vaulted admin passwords"
+  },
+  {
+   "n": 5,
+   "slug": "access-governance",
+   "title": "Access Governance",
+   "first": true,
+   "line": "Checking that people should still have what they have, and proving it.",
+   "lessons": [
+    {
+     "title": "Access Packages And Approvals",
+     "line": "Ask for access, get a decision, and lose it on a date.",
+     "story": "A department puts the access people need into one package. They ask for it, the right person approves it, and it ends on a date.",
+     "hook": [
+      "Thirty days.",
+      "Then who ends it?"
+     ],
+     "thumb": "5-1",
+     "show": "I build an access package with an approver, an end date and a rule against risky combinations."
+    },
+    {
+     "title": "Access Reviews And Conflicts",
+     "line": "Who should keep their access, and who has two jobs they shouldn't.",
+     "story": "Access piles up, and some jobs shouldn't mix. Managers have to look at who has what and decide what stays.",
+     "hook": [
+      "One person.",
+      "Two keys too many?"
+     ],
+     "thumb": "5-2",
+     "show": "I run an access review, catch a separation of duties conflict, and remove what isn't needed."
+    },
+    {
+     "title": "Guests And Partners",
+     "line": "Let one partner in, with an end date.",
+     "story": "Partners and vendors need to work with hospital staff. Each one gets in for a reason, with a sponsor and an end date.",
+     "hook": [
+      "He doesn't work here.",
+      "Should he get in?"
+     ],
+     "thumb": "5-3",
+     "show": "I invite a guest with a sponsor, limit what they can reach, and end it on a date."
+    },
+    {
+     "title": "Service Accounts And AI Agents",
+     "line": "Every account that isn't a person gets an owner.",
+     "story": "Scripts, services and AI agents sign in too. When one breaks at 2 AM, somebody has to know whose it is.",
+     "hook": [
+      "It has a login.",
+      "Who answers for it?"
+     ],
+     "thumb": "5-4",
+     "show": "I find the accounts nobody owns, give each one an owner, and cut what it doesn't need."
+    },
+    {
+     "title": "Audit Evidence",
+     "line": "Hand an auditor proof, not a promise.",
+     "story": "An auditor asks whether admin access was checked last quarter. The answer has to be a record they can read.",
+     "hook": [
+      "The auditor's here.",
+      "Can you prove it?"
+     ],
+     "thumb": "5-5",
+     "show": "I answer an auditor with exported records that show who checked, what they decided and when."
+    }
+   ],
+   "code": [
+    {
+     "folder": "evidence-store",
+     "title": "Audit evidence store in Terraform"
+    }
+   ],
+   "why": "Access piles up over the years. This is how you check who still needs it, stop risky combinations, and have the answer ready for an auditor.",
+   "tools": "Entra ID Governance, ServiceNow",
+   "github": "access packages, access reviews, separation of duties, guests, service accounts and audit evidence"
+  },
+  {
+   "n": 6,
+   "slug": "detection-and-response",
+   "title": "Detection And Response",
+   "first": false,
+   "line": "Catching a bad sign-in, and shutting it down.",
+   "lessons": [
+    {
+     "title": "Investigate A Risky Sign-In",
+     "line": "Was it really them? What to check, and what to do next.",
+     "story": "An alert says someone's sign-in looks wrong. Before anyone blocks a nurse on shift, somebody has to find out what happened.",
+     "hook": [
+      "It's her account.",
+      "Was it her?"
+     ],
+     "thumb": "6-1",
+     "show": "I read the sign-in in Sentinel and Splunk, and decide whether it was really them."
+    },
+    {
+     "title": "Contain A Stolen Account",
+     "line": "A person approves, then the account is cut off.",
+     "story": "An attacker got into an account, and the password was reset. That may not be enough, so somebody has to check what's still open.",
+     "hook": [
+      "New password.",
+      "Is he out?"
+     ],
+     "thumb": "6-2",
+     "show": "I disable the account, end its sessions, and check for every way back in."
+    }
+   ],
+   "code": [],
+   "why": "Sooner or later somebody gets tricked. The job is to notice fast, find out how far it went, and close every way back in.",
+   "tools": "Microsoft Sentinel, Splunk, Entra ID",
+   "github": "investigating a risky sign-in and shutting down a stolen account"
+  },
+  {
+   "n": 7,
+   "slug": "access-as-code",
+   "title": "Access As Code: Terraform And GitHub",
+   "first": false,
+   "line": "Changing access through a reviewed code change, not a click.",
+   "lessons": [
+    {
+     "title": "Change Access With Terraform",
+     "line": "From the change, to the review, to the approval.",
+     "story": "Access here changes through code. Someone writes the change, someone else reads it, and nothing happens until it's approved.",
+     "hook": [
+      "One line of code.",
+      "Who gets in?"
+     ],
+     "thumb": "7-1",
+     "show": "I change access in a pull request, read the plan, and apply it after approval."
+    },
+    {
+     "title": "Test The Settings",
+     "line": "Catch it when somebody changes a setting by hand.",
+     "story": "Settings get changed by hand, and nobody writes it down. A test runs against the live settings and says what's different.",
+     "hook": [
+      "Somebody clicked.",
+      "What changed?"
+     ],
+     "thumb": "7-2",
+     "show": "I run a nightly check that finds the setting somebody changed by hand."
+    }
+   ],
+   "code": [],
+   "why": "A change is written down, checked and approved before it touches anyone's access. If somebody changes a setting by hand, a test catches it.",
+   "tools": "Terraform, GitHub Actions",
+   "github": "access changed through a pull request, and a nightly check for changes made by hand"
+  }
+ ]
 }

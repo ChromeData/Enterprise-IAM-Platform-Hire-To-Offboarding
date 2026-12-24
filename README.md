@@ -1,26 +1,35 @@
 # Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding
 
-[![She quit. Still has access? Open the lab.](player.jpg)](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/)
+[![She quit. Still has access? Watch the lab.](player.jpg)](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/)
 
-A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, Active Directory, AWS, Okta, ServiceNow and **Terraform**. Each topic is a problem the hospital has.
+**[▶ Watch the lab](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/)**
 
-**[Open the lab](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/)**
+**Michael Williams** · Identity And Access Management (IAM) · Privileged Access (PAM) · **Open to remote roles**
+
+**Certified:** SC-300 · Security+ · Network+ · AWS Machine Learning Engineer
+
+[LinkedIn](https://www.linkedin.com/in/michael-williams-21938325a) · [michaelladorian@outlook.com](mailto:michaelladorian@outlook.com)
+
+## The Lab
+
+I'm Michael. This is a hybrid identity platform I designed for a simulated hospital. The core is **Active Directory** on-site, synced to **Microsoft Entra ID** in the cloud. Everything else connects to that.
+
+It's a video series. Each video takes one ticket: what broke, how I fixed it, and the proof it worked.
+
+## Results From The Lab
+
+- **A leaver's access, shut off:** Active Directory in 7 seconds, Entra ID in under 3 minutes, AWS in 9 minutes.
+- **Users covered by an enforced MFA policy:** from 0% to 100%.
 
 ## What You'll See
 
-- **Joiner, Mover, Leaver.** What happens to someone's access when they're hired, change jobs or leave.
-- **Single Sign-On: OIDC, OAuth 2.0 And SAML.** One work sign-in for every app, and what to check when it breaks.
-- **MFA And Conditional Access.** The rules that decide who can sign in, from where, and with what.
-- **Privileged Access: PIM And PAM.** Admin rights only when they're needed, with a record of who used them.
-- **Access Governance.** Checking that people should still have what they have, and proving it.
-- **Detection And Response.** Catching a bad sign-in, and shutting it down.
-- **Access As Code: Terraform And GitHub.** Changing access through a reviewed code change, not a click.
-
-## Ticket Activity
-
-23 tickets closed on 8 days. [See which ones](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/#activity)
-
-[![23 tickets closed on 8 days](activity.svg)](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/#activity)
+- **Joiner, Mover, Leaver:** accounts, apps and sign-outs that follow one HR record. *Entra ID, Active Directory, ServiceNow, AWS, PowerShell*
+- **Single Sign-On: OIDC, OAuth 2.0 And SAML:** one work account for every app: OIDC with PKCE, OAuth 2.0 tokens, SAML, SCIM, and moving an app from Okta. *Entra ID, Okta, AWS, Grafana, Docker*
+- **MFA And Conditional Access:** Conditional Access policies, passkeys, account recovery and device health. *Entra ID, Intune*
+- **Privileged Access: PIM And PAM:** admin rights that expire, break-glass accounts, and vaulted admin passwords. *Entra PIM, Delinea Secret Server, HashiCorp Vault, Active Directory, AWS, Azure*
+- **Access Governance:** access packages, access reviews, separation of duties, guests, service accounts and audit evidence. *Entra ID Governance, ServiceNow*
+- **Detection And Response:** investigating a risky sign-in and shutting down a stolen account. *Microsoft Sentinel, Splunk, Entra ID*
+- **Access As Code: Terraform And GitHub:** access changed through a pull request, and a nightly check for changes made by hand. *Terraform, GitHub Actions*
 
 ## The Code
 
@@ -32,6 +41,12 @@ A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, 
 - [PIM roles and rules in Terraform](chapters/4-privileged-access/pim)
 - [Audit evidence store in Terraform](chapters/5-access-governance/evidence-store)
 
-## Where It Stands
+## Ticket Activity
 
-I'm filming a video for each topic, talking through the work. None are up yet. I built the lab with an AI coding assistant, and I made the design decisions.
+23 tickets closed on 8 days. [See which ones](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/#activity)
+
+[![23 tickets closed on 8 days](activity.svg)](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/#activity)
+
+## How I Built It
+
+I made the design decisions and built it with an AI coding assistant.
