@@ -35,18 +35,26 @@ write(t, "index.html")
 for c in d["chapters"]:
     for k in c["code"]:
         assert os.path.isdir(at("chapters", f"{c['n']}-{c['slug']}", k["folder"])), k
+seen = "\n".join(f"- **{c['title']}.** {c['line']}" for c in d["chapters"])
+code = "\n".join(f"- [{k['title']}](chapters/{c['n']}-{c['slug']}/{k['folder']})" for c in d["chapters"] for k in c["code"])
 write(f"""# {NAME}
 
-[![What happens to your access when you're hired, change jobs or leave? Watch the videos.](player.png)]({SITE})
+[![She quit. Still has access? Watch the videos.](player.jpg)]({SITE})
 
-## [▶ Watch the videos]({SITE})
+A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, Active Directory, AWS, Okta, ServiceNow and **Terraform**. Each video follows one job from start to finish.
 
-This is a working identity lab for a made-up hospital. Each video is one job from start to finish, like giving a new hire access or lending someone admin rights for a limited time.
+**[Watch the videos]({SITE})**
 
-**What's covered:** {", ".join(c["title"].replace(": ", " (", 1) + ")" if ": " in c["title"] else c["title"].replace("Joiner, Mover, Leaver", "Joiner-Mover-Leaver") for c in d["chapters"])}.
+## What You'll See
 
-**What it runs on:** Microsoft Entra ID, Active Directory, AWS, Okta, ServiceNow and Terraform.
+{seen}
 
-The videos up now have no voice. I'm refilming them and talking through the work as I do it. I built the lab with an AI coding assistant, and I made the design decisions. The code is in [chapters](chapters).
+## The Code
+
+{code}
+
+## Where It Stands
+
+The first videos have no voice. I'm refilming them and talking through the work, so some chapters are still coming. I built the lab with an AI coding assistant, and I made the design decisions.
 """, "README.md")
 print(len(d["chapters"]), "chapters,", n, "lessons,", sum("four" in r for r in rows), "open")
