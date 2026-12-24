@@ -3,7 +3,7 @@ The green squares come from build/activity.json, which is made from the closed d
 
 To open a lesson, give it: "clip" (file name in videos/, no extension), "length" ("6:10"), and four lines:
 "asked", "found", "did", "proof". Optional "code": a folder in this repo. Without a clip a lesson can't be clicked.
-A lesson with a "story" opens without a video too: it shows a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), and the story. The list on the right counts the tickets I closed on that topic.
+A lesson with a "story" opens without a video too: it shows a thumbnail ("thumb", a .jpg in thumbs/, and "hook", its two lines), and the story. The list on the right counts the tickets still to do on that topic, from build/todo.json.
 Each chapter also has "why" and "tools" (shown on its first topic only).
 """
 import datetime as dt, html, io, json, os
@@ -38,13 +38,14 @@ SITE = "https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding
 NAME = "Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding"
 d = json.loads(read("build", "chapters.json"))
 days = json.loads(read("build", "activity.json"))
+todo = json.loads(read("build", "todo.json"))
 rows, chapters = [], []
 for c in d["chapters"]:
     for i, l in enumerate(c["lessons"], 1):
-        r = dict(id=f"{c['n']}-{i}", ch=c["n"], title=l["title"], text=l["line"])
+        r = dict(id=f"{c['n']}-{i}", ch=c["n"], title=l["title"], text=l["line"], todo=todo.get(f"{c['n']}-{i}"))
         if l.get("story"):
             assert os.path.exists(at("thumbs", l["thumb"] + ".jpg")), l["thumb"]
-            r.update(story=l["story"], hook=l["hook"], thumb=l["thumb"], tickets=[[x[1], f"{dt.date.fromisoformat(k):%b} {int(k[8:])}"] for k in sorted(days) for x in days[k] if x[0] == c["n"] and x[2] == i])
+            r.update(story=l["story"], hook=l["hook"], thumb=l["thumb"])
         if l.get("clip"):
             assert os.path.exists(at("videos", l["clip"] + ".mp4")) and all(l.get(k) for k in ("asked", "found", "did", "proof")), l["title"]
             r.update(clip=l["clip"], length=l["length"], four=[l["asked"], l["found"], l["did"], l["proof"]])
@@ -70,11 +71,11 @@ seen = "\n".join(f"- **{c['title']}.** {c['line']}" for c in d["chapters"])
 code = "\n".join(f"- [{k['title']}](chapters/{c['n']}-{c['slug']}/{k['folder']})" for c in d["chapters"] for k in c["code"])
 write(f"""# {NAME}
 
-[![She quit. Still has access? See the lab.](player.jpg)]({SITE})
+[![She quit. Still has access? Open the lab.](player.jpg)]({SITE})
 
 A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, Active Directory, AWS, Okta, ServiceNow and **Terraform**. Each topic is a problem the hospital has.
 
-**[See the lab]({SITE})**
+**[Open the lab]({SITE})**
 
 ## What You'll See
 

@@ -1,10 +1,10 @@
 # Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding
 
-[![She quit. Still has access? See the lab.](player.jpg)](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/)
+[![She quit. Still has access? Open the lab.](player.jpg)](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/)
 
 A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, Active Directory, AWS, Okta, ServiceNow and **Terraform**. Each topic is a problem the hospital has.
 
-**[See the lab](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/)**
+**[Open the lab](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/)**
 
 ## What You'll See
 
