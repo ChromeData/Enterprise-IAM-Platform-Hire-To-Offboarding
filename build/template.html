@@ -20,7 +20,7 @@ header p{margin:0;color:var(--soft);max-width:62ch}
 header nav{display:flex;gap:20px}
 a{color:inherit;text-underline-offset:3px}
 header nav a{font-weight:700;padding:10px 0}
-main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}
+main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;grid-template-rows:auto 1fr;align-items:start}aside{grid-area:1/2/span 2}
 .stage{background:#0b0b0b;color:#f3f2ee;border-radius:10px;overflow:hidden;aspect-ratio:1920/1278;position:relative}
 .stage video{width:100%;height:100%;display:block}
 .cover{position:absolute;inset:0;width:100%;border:0;cursor:pointer;color:#0e1a13;font:inherit;text-align:start;display:grid;align-content:end;gap:14px;padding:clamp(18px,3.5vw,44px);background:#b8f0cf}
@@ -34,41 +34,68 @@ h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:
 #four{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0 0 12px;max-width:72ch}#four dt{font-weight:700}#four dd{margin:0}
 #links{display:flex;flex-wrap:wrap;gap:4px 22px}
 #links a{padding:10px 0;font-weight:700}
-aside label{display:block;font-weight:700;margin-bottom:6px}
-select{width:100%;height:46px;font:inherit;font-weight:500;padding:0 12px;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px}
-#list{margin-top:10px;overflow-y:auto}
-h3{font-size:14px;color:var(--soft);font-weight:500;margin:0;padding:16px 12px 6px}
-#list button{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:start;font:inherit;font-weight:500;line-height:1.3;color:inherit;background:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
-#list button:disabled{cursor:default;color:var(--soft)}#list button:disabled small{opacity:1}
-#list button:enabled:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-#list button[aria-current=true]{background:var(--on);color:var(--onink);font-weight:700}
-#list small{flex:none;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.75}
+#about{border-top:1px solid var(--line);padding-top:18px}
+#about h2{margin:0 0 6px;font-size:20px}#about p{margin:0 0 10px;max-width:66ch}#about p+p{color:var(--soft);margin-bottom:4px}
+#links button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:start}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
+summary{display:grid;grid-template-columns:22px minmax(0,1fr) 12px;gap:8px;align-items:center;min-height:44px;padding:8px 6px;font-weight:700;line-height:1.25;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary>span:first-child{color:var(--soft);font-variant-numeric:tabular-nums}
+summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);justify-self:center}
+[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+summary:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.in{padding:0 6px 10px 36px}
+h3{font-size:14px;color:var(--soft);font-weight:500;margin:6px 0 2px}
+.in button{width:calc(100% + 20px);margin-inline:-10px;min-height:44px;display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:start;font:inherit;font-weight:500;line-height:1.3;color:inherit;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+.in button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.in button[aria-current=true]{background:var(--on);color:var(--onink);font-weight:700}
+.in small{flex:none;font-size:14px;font-variant-numeric:tabular-nums;opacity:.75}
+#activity{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;position:relative}
+#activity h2{margin:0 0 4px;font-size:20px}#activity p{margin:0 0 14px;color:var(--soft)}
+.year{overflow-x:auto;padding:4px 0}.year svg{display:block;color:var(--soft)}
+.l0{fill:light-dark(#ebedf0,#232322)}.l1{fill:light-dark(#9be9a8,#0e4429)}.l2{fill:light-dark(#40c463,#006d32)}.l3{fill:light-dark(#30a14e,#26a641)}.l4{fill:light-dark(#216e39,#39d353)}
+rect[data-d]{cursor:pointer}rect[data-d]:hover,rect[data-d]:focus{outline:2px solid var(--ink);outline-offset:1px}
+#tip{position:absolute;width:max-content;max-width:min(360px,100%);background:var(--on);color:var(--onink);border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.35;pointer-events:none;z-index:1}
+#tip b{display:block}#tip span{display:block;margin-top:6px;font-weight:700}#tip ul{margin:2px 0 0;padding-left:16px}
 :focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
-@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);gap:20px}#list{max-height:none!important}#four{grid-template-columns:1fr;gap:0}#four dd{margin-bottom:10px}}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:20px}aside{grid-area:auto}#four{grid-template-columns:1fr;gap:0}#four dd{margin-bottom:10px}}
 </style></head><body><div class="wrap">
 <header><div><h1>Enterprise IAM Platform: Automated Employee Access From Hire To Offboarding</h1>
 <p>See what happens to someone's access when they're hired, change jobs or leave. It's a working lab for a made-up hospital. The videos up now have no voice, and I'm refilming them to talk through the work.</p></div>
 <nav><a href="https://github.com/ChromeData/Enterprise-IAM-Platform-Hire-To-Offboarding">Code on GitHub</a></nav></header>
 <main><section><div class="stage" id="stage"></div><h2 id="title"></h2><p id="text"></p><dl id="four"></dl><div id="links"></div></section>
-<aside><label for="topic">Chapter</label><select id="topic"></select><div id="list"></div></aside></main></div>
+<aside aria-label="Chapters" id="list"></aside><section id="about"></section></main>
+<section id="activity"><h2><!--COUNT--></h2><p>Each green square is a day I closed tickets in this lab. Pick one to see what I worked on.</p><div class="year" role="group" aria-label="Tickets closed by day"><!--SQUARES--></div><div id="tip" role="status" hidden></div></section></div>
 <script>{
-const V=/*DATA*/[],$=i=>document.getElementById(i),G=[...new Set(V.map(v=>v.group))];
+const V=/*DATA*/[],C=/*CHAPTERS*/[],$=i=>document.getElementById(i),P=V.filter(v=>v.clip);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-$('topic').innerHTML='<option value="">All chapters</option>'+G.map(g=>`<option>${esc(g)}</option>`).join('');
+const row=v=>`<button data-id="${v.id}"><span>${esc(v.title)}</span><small>${v.length}</small></button>`;
+const part=(h,x)=>x?`<h3>${h}</h3>${x}`:'';
+$('list').innerHTML=C.map(c=>{const m=P.filter(v=>v.ch===c.n);
+return `<details name="ch" id="chapter-${c.n}"><summary><span>${c.n}</span><span>${esc(c.title)}</span></summary><div class="in">`+part('With voice',m.filter(v=>!v.old).map(row).join(''))+part('First run, no voice',m.filter(v=>v.old).map(row).join(''))+`</div></details>`}).join('');
 let cur;
-const list=()=>{const t=$('topic').value;$('list').innerHTML=G.filter(g=>!t||g===t).map(g=>`<h3>${esc(g)}</h3>`+V.filter(v=>v.group===g).map(v=>`<button data-id="${v.id}"${v.clip?'':' disabled'} aria-current="${v.id===cur}"><span>${esc(v.title)}</span><small>${v.length}</small></button>`).join('')).join('')};
-const show=(id,play)=>{const v=V.find(x=>x.id===id&&x.clip)||V.find(x=>x.four)||V.find(x=>x.id==='06-the-employee-leaves');cur=v.id;
+const show=(id,play)=>{const v=P.find(x=>x.id===id)||P.find(x=>x.four)||P.find(x=>x.id==='06-the-employee-leaves'),c=C.find(c=>c.n===v.ch),next=P[P.indexOf(v)+1];cur=v.id;
 $('stage').innerHTML=`<video playsinline preload="none" src="videos/${v.clip}.mp4"></video><button class="cover" id="cover"><b>${esc(v.title)}</b><span><i></i>Play, ${v.length}</span></button>`;
 $('title').textContent=v.title;$('text').textContent=v.text;
 $('four').innerHTML=(v.four||[]).map((x,i)=>`<dt>${['What They Asked','What I Found','What I Did','How I Know It Worked'][i]}</dt><dd>${esc(x)}</dd>`).join('');
-$('links').innerHTML=v.code?`<a href="${esc(v.code)}">See The Code</a>`:'';
+$('links').innerHTML=(v.code?`<a href="${esc(v.code)}">See The Code</a>`:'')+(next?`<button data-id="${next.id}">Next: ${esc(next.title)}</button>`:'');
+const soon=V.filter(x=>x.ch===c.n&&!x.clip);
+$('about').innerHTML=`<h2>Chapter ${c.n}: ${esc(c.title)}</h2><p>${esc(c.why)}</p><p><b>Works with:</b> ${esc(c.tools)}</p>`+(soon.length?`<p><b>${soon[0].length==='Filming next'?'Filming next, with voice':'Coming later, with voice'}:</b> ${soon.map(x=>esc(x.title)).join(' · ')}</p>`:'');
+$('chapter-'+v.ch).open=true;
 document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===cur));
-const m=$('stage').firstChild,go=()=>{$('cover').remove();m.controls=true;m.play().catch(()=>{});m.focus()};
+const m=$('stage').firstChild,go=()=>{$('cover').remove();m.controls=true;m.play().catch(()=>{});m.focus({preventScroll:true})};
 $('cover').onclick=go;
-if(play){go();if(innerWidth<941)$('stage').scrollIntoView({block:'start'})}};
-$('topic').onchange=()=>{list();const t=$('topic').value;const v=t&&V.find(v=>v.group===t&&v.clip);if(v)show(v.id)};
-$('list').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.id,true);history.replaceState(null,'','#'+b.dataset.id)}};
-addEventListener('hashchange',()=>show(location.hash.slice(1)));
-const fit=()=>{const a=$('list').getBoundingClientRect().top,s=$('stage').getBoundingClientRect();$('list').style.maxHeight=Math.max(360,s.bottom-a)+'px'};
-cur=location.hash.slice(1);show(cur);list();fit();addEventListener('resize',fit);
+if(play){go();if($('stage').getBoundingClientRect().top<0||innerWidth<941)$('stage').scrollIntoView({block:'start'})}};
+document.querySelector('main').onclick=e=>{const s=e.target.closest('summary');if(s&&!s.parentNode.open){e.preventDefault();const id=s.parentNode.id;show(P.find(v=>v.ch==id.slice(8)).id);history.replaceState(null,'','#'+id);s.scrollIntoView({block:'nearest'});return}
+const b=e.target.closest('button[data-id]');if(b){show(b.dataset.id,true);history.replaceState(null,'','#'+b.dataset.id)}};
+// #chapter-4 opens a chapter, #09-temporary-admin-rights opens a video
+const D=/*DAYS*/{},tip=$('tip'),year=document.querySelector('.year');
+const hide=()=>{tip.hidden=true};
+const open=e=>{const r=e.target.closest('rect[data-d]');if(!r)return hide();const t=D[r.dataset.d],box=$('activity').getBoundingClientRect();
+tip.innerHTML=`<b>${t.length} ticket${t.length>1?'s':''} on ${new Date(r.dataset.d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</b>`+C.filter(c=>t.some(x=>x[0]===c.n)).map(c=>`<span>Chapter ${c.n}: ${esc(c.title)}</span><ul>${t.filter(x=>x[0]===c.n).map(x=>`<li>${esc(x[1])}</li>`).join('')}</ul>`).join('');
+tip.hidden=false;const q=r.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(q.left-box.left-20,box.width-tip.offsetWidth))+'px';tip.style.top=q.top-box.top-tip.offsetHeight-8+'px'};
+for(const k of ['mouseover','focusin','click'])year.addEventListener(k,open);
+year.addEventListener('mouseleave',hide);year.addEventListener('focusout',hide);year.addEventListener('scroll',hide);addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+const from=()=>{const h=location.hash.slice(1),c=/^chapter-(\d)$/.exec(h);show(c?P.find(v=>v.ch==c[1])?.id:h)};
+addEventListener('hashchange',from);from();
 }</script></body></html>

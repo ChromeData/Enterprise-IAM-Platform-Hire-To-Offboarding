@@ -1,0 +1,110 @@
+{
+ "2026-12-11": [
+  [
+   2,
+   "Grafana stopped signing people in after last night's cleanup"
+  ],
+  [
+   2,
+   "Everyone gets an error on Grafana's sign-in page since this afternoon"
+  ],
+  [
+   2,
+   "The ICU nurses can't get into Grafana"
+  ],
+  [
+   2,
+   "Grafana makes everyone a viewer, even the admins"
+  ],
+  [
+   2,
+   "Our developers finished Staff Portal and it needs a Microsoft sign-in button"
+  ]
+ ],
+ "2026-12-12": [
+  [
+   2,
+   "Grafana says Nina is blocked, but only Nina"
+  ],
+  [
+   2,
+   "Nina opens Grafana and every dashboard is hidden"
+  ],
+  [
+   2,
+   "We bought Zoom and the nurses need it by Thursday"
+  ],
+  [
+   2,
+   "Nina asked for ShiftPlanner and it wants an admin to say yes"
+  ],
+  [
+   2,
+   "Staff Portal will show salaries on Monday"
+  ],
+  [
+   2,
+   "Grafana asked for a client secret and the button is grey"
+  ]
+ ],
+ "2026-12-16": [
+  [
+   1,
+   "Jada starts Monday. Her record needs to go in today"
+  ],
+  [
+   1,
+   "Nina goes back to Nursing today"
+  ]
+ ],
+ "2026-12-18": [
+  [
+   2,
+   "Our new status page has nowhere to keep a secret. Can people still sign in?"
+  ],
+  [
+   2,
+   "Four tokens hit our API last night. Which ones should get in?"
+  ],
+  [
+   2,
+   "The overnight results job needs its access approved"
+  ]
+ ],
+ "2026-12-20": [
+  [
+   2,
+   "Nina's test page stopped working this morning"
+  ]
+ ],
+ "2026-12-21": [
+  [
+   2,
+   "Nina can't open the test page, and she didn't copy the error"
+  ],
+  [
+   2,
+   "Priya wants to know which app secrets and certs end before May"
+  ]
+ ],
+ "2026-12-22": [
+  [
+   2,
+   "Owen says the Poller's old cert can come off now"
+  ],
+  [
+   2,
+   "Dana's coworker can't sign in, but Dana can"
+  ],
+  [
+   2,
+   "The Results Feed API turns the Lab Poller away"
+  ]
+ ],
+ "2026-12-23": [
+  [
+   2,
+   "The supply script still can't read counts after the fix"
+  ]
+ ]
+}

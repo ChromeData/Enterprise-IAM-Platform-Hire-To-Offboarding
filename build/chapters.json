@@ -1,391 +1,443 @@
 {
- "chapters": [
-  {
-   "n": 1,
-   "slug": "joiner-mover-leaver",
-   "title": "Joiner, Mover, Leaver",
-   "first": true,
-   "line": "What happens to someone's access when they're hired, change jobs or leave.",
-   "lessons": [
+  "chapters": [
     {
-     "title": "New Hire",
-     "line": "HR adds a person, and their accounts get made."
+      "n": 1,
+      "slug": "joiner-mover-leaver",
+      "title": "Joiner, Mover, Leaver",
+      "first": true,
+      "line": "What happens to someone's access when they're hired, change jobs or leave.",
+      "lessons": [
+        {
+          "title": "New Hire",
+          "line": "HR adds a person, and their accounts get made."
+        },
+        {
+          "title": "Access On Day One",
+          "line": "Their job title decides which apps they get."
+        },
+        {
+          "title": "Request More Access",
+          "line": "A nurse asks, her manager decides, and the access ends on a date."
+        },
+        {
+          "title": "Job Change",
+          "line": "New access arrives, and the old access goes away."
+        },
+        {
+          "title": "Leaver",
+          "line": "Every account is shut off, and every session ends."
+        }
+      ],
+      "code": [
+        {
+          "folder": "access-packages",
+          "title": "Access packages in Terraform"
+        }
+      ],
+      "why": "HR makes one change, and the accounts, apps and sign-outs follow. When this breaks, a new nurse can't work, or someone who left can still get in.",
+      "tools": "Entra ID, Active Directory, ServiceNow, AWS",
+      "first_run_ids": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ]
     },
     {
-     "title": "Access On Day One",
-     "line": "Their job title decides which apps they get."
+      "n": 2,
+      "slug": "single-sign-on",
+      "title": "Single Sign-On: OIDC, OAuth 2.0 And SAML",
+      "first": true,
+      "line": "One work sign-in for every app, and what to check when it breaks.",
+      "lessons": [
+        {
+          "title": "Sign-In With OIDC And PKCE",
+          "line": "Set up sign-in for an app, and fix one that broke."
+        },
+        {
+          "title": "Who Gets Into An App",
+          "line": "Assignment, guests, app roles and group claims."
+        },
+        {
+          "title": "API Access With OAuth 2.0",
+          "line": "An app calls another app with nobody signed in."
+        },
+        {
+          "title": "Secrets And Certificates",
+          "line": "How an app proves who it is, and what to do before that proof runs out."
+        },
+        {
+          "title": "Phishing, Consent And Stolen Tokens",
+          "line": "What an attacker gets, and how to take it away."
+        },
+        {
+          "title": "SAML, Okta And SCIM",
+          "line": "The other ways companies connect their apps."
+        },
+        {
+          "title": "Move An App From Okta To Entra",
+          "line": "Test it, switch it, and keep a way back."
+        }
+      ],
+      "code": [
+        {
+          "folder": "grafana-oidc",
+          "title": "Grafana sign-in with OIDC"
+        },
+        {
+          "folder": "aws-oidc",
+          "title": "GitHub to AWS with no stored key"
+        },
+        {
+          "folder": "protected-api",
+          "title": "An API that checks its tokens"
+        },
+        {
+          "folder": "okta-apps",
+          "title": "The clinic's Okta apps in Terraform"
+        }
+      ],
+      "why": "One sign-in is easier for staff, and it's one place to shut off. When it fails, the error says where to look: the app, the person or the token.",
+      "tools": "Entra ID, Okta, AWS, Grafana",
+      "first_run_ids": [
+        "22",
+        "23"
+      ]
     },
     {
-     "title": "Request More Access",
-     "line": "A nurse asks, her manager decides, and the access ends on a date."
+      "n": 3,
+      "slug": "mfa-and-conditional-access",
+      "title": "MFA And Conditional Access",
+      "first": false,
+      "line": "The rules that decide who can sign in, from where, and with what.",
+      "lessons": [
+        {
+          "title": "Sign-In Rules And Passkeys",
+          "line": "Write a rule, try it on a few people, then turn it on."
+        },
+        {
+          "title": "Account Recovery",
+          "line": "Help someone who lost their phone without helping an attacker."
+        },
+        {
+          "title": "Device Health",
+          "line": "Only a healthy work device gets in."
+        }
+      ],
+      "code": [],
+      "why": "A stolen password shouldn't be enough to get in. These rules ask for more when they should, without locking out a nurse in the middle of a shift.",
+      "tools": "Entra Conditional Access, passkeys, Intune",
+      "first_run_ids": [
+        "07"
+      ]
     },
     {
-     "title": "Job Change",
-     "line": "New access arrives, and the old access goes away."
+      "n": 4,
+      "slug": "privileged-access",
+      "title": "Privileged Access: PIM And PAM",
+      "first": true,
+      "line": "Admin rights only when they're needed, with a record of who used them.",
+      "lessons": [
+        {
+          "title": "Temporary Admin Rights With PIM",
+          "line": "Ask, approve, use it, and it turns itself off."
+        },
+        {
+          "title": "Break-Glass Accounts",
+          "line": "The emergency way in, and the alarm on it."
+        },
+        {
+          "title": "Password Vault And Recorded Sessions",
+          "line": "Admin passwords nobody has to know.",
+          "later": true
+        },
+        {
+          "title": "Admin Access In AWS And Azure",
+          "line": "Short, narrow server access.",
+          "later": true
+        },
+        {
+          "title": "Protect Active Directory",
+          "line": "Keep the top admin accounts off everyday computers.",
+          "later": true
+        }
+      ],
+      "code": [
+        {
+          "folder": "pim",
+          "title": "PIM roles and rules in Terraform"
+        }
+      ],
+      "why": "An admin can change almost anything, so nobody should hold that power all day. It's asked for, approved, timed and written down.",
+      "tools": "Entra PIM, Active Directory, AWS, Azure",
+      "first_run_ids": [
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     },
     {
-     "title": "Leaver",
-     "line": "Every account is shut off, and every session ends."
+      "n": 5,
+      "slug": "access-governance",
+      "title": "Access Governance",
+      "first": true,
+      "line": "Checking that people should still have what they have, and proving it.",
+      "lessons": [
+        {
+          "title": "Access Reviews And Conflicts",
+          "line": "Who should keep their access, and who has two jobs they shouldn't."
+        },
+        {
+          "title": "Guests And Partners",
+          "line": "Let one partner in, with an end date."
+        },
+        {
+          "title": "Service Accounts And AI Agents",
+          "line": "Every account that isn't a person gets an owner."
+        },
+        {
+          "title": "Audit Evidence",
+          "line": "Hand an auditor proof, not a promise."
+        }
+      ],
+      "code": [
+        {
+          "folder": "evidence-store",
+          "title": "Audit evidence store in Terraform"
+        }
+      ],
+      "why": "Access piles up over the years. This is how you check who still needs it, stop risky combinations, and have the answer ready for an auditor.",
+      "tools": "Entra ID Governance, ServiceNow",
+      "first_run_ids": [
+        "13",
+        "14",
+        "15"
+      ]
+    },
+    {
+      "n": 6,
+      "slug": "detection-and-response",
+      "title": "Detection And Response",
+      "first": false,
+      "line": "Catching a bad sign-in, and shutting it down.",
+      "lessons": [
+        {
+          "title": "Investigate A Risky Sign-In",
+          "line": "Was it really them? What to check, and what to do next."
+        },
+        {
+          "title": "Contain A Stolen Account",
+          "line": "A person approves, then the account is cut off."
+        }
+      ],
+      "code": [],
+      "why": "Sooner or later somebody gets tricked. The job is to notice fast, find out how far it went, and close every way back in.",
+      "tools": "Microsoft Sentinel, Splunk, Entra ID",
+      "first_run_ids": [
+        "16",
+        "17",
+        "24",
+        "18"
+      ]
+    },
+    {
+      "n": 7,
+      "slug": "access-as-code",
+      "title": "Access As Code: Terraform And GitHub",
+      "first": false,
+      "line": "Changing access through a reviewed code change, not a click.",
+      "lessons": [
+        {
+          "title": "Change Access With Terraform",
+          "line": "From the change, to the review, to the approval."
+        },
+        {
+          "title": "Test The Settings",
+          "line": "Catch it when somebody changes a setting by hand."
+        }
+      ],
+      "code": [],
+      "why": "A change is written down, checked and approved before it touches anyone's access. If somebody changes a setting by hand, a test catches it.",
+      "tools": "Terraform, GitHub Actions",
+      "first_run_ids": [
+        "19",
+        "20",
+        "21"
+      ]
     }
-   ],
-   "code": [
+  ],
+  "first_run": [
     {
-     "folder": "access-packages",
-     "title": "Access packages in Terraform"
+      "id": "01-hr-hires-an-employee",
+      "title": "HR Hires An Employee",
+      "length": "1:44",
+      "text": "HR adds Sam Rivera in OrangeHRM. The form has no password field, and no ticket goes to IT.",
+      "clip": "N02-hired"
+    },
+    {
+      "id": "02-one-account-in-two-directories",
+      "title": "One Account In Two Directories",
+      "length": "0:29",
+      "text": "The new account goes to Active Directory first. Cloud Sync then makes the same account in Entra ID.",
+      "clip": "N03-one-account-two-directories"
+    },
+    {
+      "id": "03-access-on-day-one",
+      "title": "Access On Day One",
+      "length": "1:33",
+      "text": "Sam gets access from his job title: an access package, AWS sign-in through Entra, and view-only access to a patient-portal stand-in.",
+      "clip": "N04-first-day-doors"
+    },
+    {
+      "id": "04-request-more-access",
+      "title": "Request More Access",
+      "length": "2:00",
+      "text": "A nurse asks for ICU apps in ServiceNow. Her manager approves, and Entra gives the access.",
+      "clip": "N04b-the-service-desk"
+    },
+    {
+      "id": "05-the-employee-changes-jobs",
+      "title": "The Employee Changes Jobs",
+      "length": "0:40",
+      "text": "HR moves a nurse from Nursing to ICU. The account gets the ICU access package from the new department.",
+      "clip": "N20-the-employee-changes-jobs"
+    },
+    {
+      "id": "06-the-employee-leaves",
+      "title": "The Employee Leaves",
+      "length": "1:03",
+      "text": "HR ends Sam's job. Active Directory, Entra, ServiceNow, and AWS each disable the account, with no ticket.",
+      "clip": "N08-leaving"
+    },
+    {
+      "id": "07-conditional-access-and-mfa",
+      "title": "Conditional Access And MFA",
+      "length": "0:54",
+      "text": "Twelve sign-in policies are written as code, and ten are enforced. One pull request turns one policy on.",
+      "clip": "N18-conditional-access"
+    },
+    {
+      "id": "08-break-glass-accounts",
+      "title": "Break-Glass Accounts",
+      "length": "0:48",
+      "text": "Two emergency admin accounts are out of every sign-in policy (the first drill checked 11 of 11). A drill examines them, and a Sentinel rule reports each sign-in.",
+      "clip": "N19-break-glass"
+    },
+    {
+      "id": "09-temporary-admin-rights",
+      "title": "Temporary Admin Rights",
+      "length": "1:03",
+      "text": "An admin has no standing rights. He activates the help-desk role in PIM for a limited time, with a reason.",
+      "clip": "N05-the-master-key"
+    },
+    {
+      "id": "10-admin-passwords-and-recorded-sessions",
+      "title": "Admin Passwords And Recorded Sessions",
+      "length": "1:46",
+      "text": "Key Vault holds the admin secrets, Terraform reads a secret and keeps no copy, and Azure Bastion records the admin session. The first recorded sessions used a shared domain admin password.",
+      "clip": "N11-admin-passwords-and-sessions"
+    },
+    {
+      "id": "11-harden-active-directory",
+      "title": "Harden Active Directory",
+      "length": "1:14",
+      "text": "Admin tiers keep top admins off lower-tier computers. A short test refused the Tier 0 admin on a Tier 2 PC; no computer sits in those tiers yet. A scan shows the state before and after.",
+      "clip": "N12-hardening-ad"
+    },
+    {
+      "id": "12-admin-access-in-aws-and-azure",
+      "title": "Admin Access In AWS And Azure",
+      "length": "1:06",
+      "text": "People reach an AWS server shell only through Session Manager, during a temporary admin window. My automation role still had standing admin and opened a shell with no activation. In Azure an admin borrows a narrow VM role.",
+      "clip": "N15-aws-server-access-and-azure-least-privilege"
+    },
+    {
+      "id": "13-access-governance",
+      "title": "Access Governance",
+      "length": "1:14",
+      "text": "Access reviews, access that expires, and blocked combinations of access, each configured as code.",
+      "clip": "N10-microsoft-features"
+    },
+    {
+      "id": "14-service-accounts-and-robots",
+      "title": "Service Accounts And Robots",
+      "length": "0:39",
+      "text": "The first inventory found 19 app and managed identities and 27 findings. Eight had no owner then; a re-run found none. User-type service accounts are not in this inventory.",
+      "clip": "N21-service-accounts"
+    },
+    {
+      "id": "15-audit-evidence",
+      "title": "Audit Evidence",
+      "length": "1:12",
+      "text": "One click files seven evidence records in a store that the writers cannot change or delete. Each record has a SHA-256 hash. In the lab the store's policy stays Unlocked.",
+      "clip": "N09-the-logbook"
+    },
+    {
+      "id": "16-detection-in-sentinel",
+      "title": "Detection In Sentinel",
+      "length": "0:54",
+      "text": "A detection rule, written as code, finds an admin activation and opens an incident in Microsoft Sentinel.",
+      "clip": "N06-the-cameras"
+    },
+    {
+      "id": "17-detection-in-splunk",
+      "title": "Detection In Splunk",
+      "length": "0:46",
+      "text": "The same rules in the Splunk search language, tested on the same test events. One fired on live tenant rows.",
+      "clip": "N07-the-second-camera"
+    },
+    {
+      "id": "18-contain-a-compromised-account",
+      "title": "Contain A Compromised Account",
+      "length": "1:02",
+      "text": "A Sentinel incident asks a named approver in Teams. After the approval, a playbook revokes the sessions and disables a cloud-only account. An account from Active Directory gets a flag for a person.",
+      "clip": "N22-contain-an-account"
+    },
+    {
+      "id": "24-prove-the-alarms-work",
+      "title": "Prove The Alarms Work",
+      "length": "1:27",
+      "text": "Six Sentinel rules never fired. Five pass their tests and stay quiet on the real logs. The Kerberoasting rule failed on rows in the real log shape, and the fix is in the repo, not deployed.",
+      "clip": "N24-prove-the-alarms-work"
+    },
+    {
+      "id": "19-change-access-with-code",
+      "title": "Change Access With Code",
+      "length": "2:06",
+      "text": "A Terraform change moves AWS access from nurses to cloud engineers, from commit to pull request to plan.",
+      "clip": "N01-the-blueprints"
+    },
+    {
+      "id": "20-checks-on-the-code",
+      "title": "Checks On The Code",
+      "length": "0:41",
+      "text": "A Kubernetes permission check, and scanners seen to fail on an unsafe file on every pull request.",
+      "clip": "N16-code-checks"
+    },
+    {
+      "id": "21-the-lab-in-vs-code-and-github",
+      "title": "The Lab In VS Code And GitHub",
+      "length": "0:55",
+      "text": "The code in VS Code, the GitHub Actions runs, the pull requests, and the approval before each apply.",
+      "clip": "N17-close-vscode-github"
+    },
+    {
+      "id": "22-move-an-app-from-ad-fs",
+      "title": "Move An App From AD FS",
+      "length": "1:02",
+      "text": "One app moves from AD FS, an older sign-in server, to Entra. The build and the tests are complete. The cut-over did not run.",
+      "clip": "N13-adfs-to-entra"
+    },
+    {
+      "id": "23-move-the-clinic-from-okta",
+      "title": "Move The Clinic From Okta",
+      "length": "1:19",
+      "text": "The hospital bought a clinic with three apps in Okta. One app moved to Entra, with a timed rollback. A tracker from live reads shows why the other two did not move.",
+      "clip": "N14-okta"
     }
-   ]
-  },
-  {
-   "n": 2,
-   "slug": "single-sign-on",
-   "title": "Single Sign-On: OIDC, OAuth 2.0 And SAML",
-   "first": true,
-   "line": "One work sign-in for every app, and what to check when it breaks.",
-   "lessons": [
-    {
-     "title": "Sign-In With OIDC And PKCE",
-     "line": "Set up sign-in for an app, and fix one that broke."
-    },
-    {
-     "title": "Who Gets Into An App",
-     "line": "Assignment, guests, app roles and group claims."
-    },
-    {
-     "title": "API Access With OAuth 2.0",
-     "line": "An app calls another app with nobody signed in."
-    },
-    {
-     "title": "Secrets And Certificates",
-     "line": "How an app proves who it is, and what to do before that proof runs out."
-    },
-    {
-     "title": "Phishing, Consent And Stolen Tokens",
-     "line": "What an attacker gets, and how to take it away."
-    },
-    {
-     "title": "SAML, Okta And SCIM",
-     "line": "The other ways companies connect their apps."
-    },
-    {
-     "title": "Move An App From Okta To Entra",
-     "line": "Test it, switch it, and keep a way back."
-    }
-   ],
-   "code": [
-    {
-     "folder": "grafana-oidc",
-     "title": "Grafana sign-in with OIDC"
-    },
-    {
-     "folder": "aws-oidc",
-     "title": "GitHub to AWS with no stored key"
-    },
-    {
-     "folder": "protected-api",
-     "title": "An API that checks its tokens"
-    },
-    {
-     "folder": "okta-apps",
-     "title": "The clinic's Okta apps in Terraform"
-    }
-   ]
-  },
-  {
-   "n": 3,
-   "slug": "mfa-and-conditional-access",
-   "title": "MFA And Conditional Access",
-   "first": false,
-   "line": "The rules that decide who can sign in, from where, and with what.",
-   "lessons": [
-    {
-     "title": "Sign-In Rules And Passkeys",
-     "line": "Write a rule, try it on a few people, then turn it on."
-    },
-    {
-     "title": "Account Recovery",
-     "line": "Help someone who lost their phone without helping an attacker."
-    },
-    {
-     "title": "Device Health",
-     "line": "Only a healthy work device gets in."
-    }
-   ],
-   "code": []
-  },
-  {
-   "n": 4,
-   "slug": "privileged-access",
-   "title": "Privileged Access: PIM And PAM",
-   "first": true,
-   "line": "Admin rights only when they're needed, with a record of who used them.",
-   "lessons": [
-    {
-     "title": "Temporary Admin Rights With PIM",
-     "line": "Ask, approve, use it, and it turns itself off."
-    },
-    {
-     "title": "Break-Glass Accounts",
-     "line": "The emergency way in, and the alarm on it."
-    },
-    {
-     "title": "Password Vault And Recorded Sessions",
-     "line": "Admin passwords nobody has to know.",
-     "later": true
-    },
-    {
-     "title": "Admin Access In AWS And Azure",
-     "line": "Short, narrow server access.",
-     "later": true
-    },
-    {
-     "title": "Protect Active Directory",
-     "line": "Keep the top admin accounts off everyday computers.",
-     "later": true
-    }
-   ],
-   "code": [
-    {
-     "folder": "pim",
-     "title": "PIM roles and rules in Terraform"
-    }
-   ]
-  },
-  {
-   "n": 5,
-   "slug": "access-governance",
-   "title": "Access Governance",
-   "first": true,
-   "line": "Checking that people should still have what they have, and proving it.",
-   "lessons": [
-    {
-     "title": "Access Reviews And Conflicts",
-     "line": "Who should keep their access, and who has two jobs they shouldn't."
-    },
-    {
-     "title": "Guests And Partners",
-     "line": "Let one partner in, with an end date."
-    },
-    {
-     "title": "Service Accounts And AI Agents",
-     "line": "Every account that isn't a person gets an owner."
-    },
-    {
-     "title": "Audit Evidence",
-     "line": "Hand an auditor proof, not a promise."
-    }
-   ],
-   "code": [
-    {
-     "folder": "evidence-store",
-     "title": "Audit evidence store in Terraform"
-    }
-   ]
-  },
-  {
-   "n": 6,
-   "slug": "detection-and-response",
-   "title": "Detection And Response",
-   "first": false,
-   "line": "Catching a bad sign-in, and shutting it down.",
-   "lessons": [
-    {
-     "title": "Investigate A Risky Sign-In",
-     "line": "Was it really them? What to check, and what to do next."
-    },
-    {
-     "title": "Contain A Stolen Account",
-     "line": "A person approves, then the account is cut off."
-    }
-   ],
-   "code": []
-  },
-  {
-   "n": 7,
-   "slug": "access-as-code",
-   "title": "Access As Code: Terraform And GitHub",
-   "first": false,
-   "line": "Changing access through a reviewed code change, not a click.",
-   "lessons": [
-    {
-     "title": "Change Access With Terraform",
-     "line": "From the change, to the review, to the approval."
-    },
-    {
-     "title": "Test The Settings",
-     "line": "Catch it when somebody changes a setting by hand."
-    }
-   ],
-   "code": []
-  }
- ],
- "first_run": [
-  {
-   "id": "01-hr-hires-an-employee",
-   "title": "HR Hires An Employee",
-   "length": "1:44",
-   "text": "HR adds Sam Rivera in OrangeHRM. The form has no password field, and no ticket goes to IT.",
-   "clip": "N02-hired"
-  },
-  {
-   "id": "02-one-account-in-two-directories",
-   "title": "One Account In Two Directories",
-   "length": "0:29",
-   "text": "The new account goes to Active Directory first. Cloud Sync then makes the same account in Entra ID.",
-   "clip": "N03-one-account-two-directories"
-  },
-  {
-   "id": "03-access-on-day-one",
-   "title": "Access On Day One",
-   "length": "1:33",
-   "text": "Sam gets access from his job title: an access package, AWS sign-in through Entra, and view-only access to a patient-portal stand-in.",
-   "clip": "N04-first-day-doors"
-  },
-  {
-   "id": "04-request-more-access",
-   "title": "Request More Access",
-   "length": "2:00",
-   "text": "A nurse asks for ICU apps in ServiceNow. Her manager approves, and Entra gives the access.",
-   "clip": "N04b-the-service-desk"
-  },
-  {
-   "id": "05-the-employee-changes-jobs",
-   "title": "The Employee Changes Jobs",
-   "length": "0:40",
-   "text": "HR moves a nurse from Nursing to ICU. The account gets the ICU access package from the new department.",
-   "clip": "N20-the-employee-changes-jobs"
-  },
-  {
-   "id": "06-the-employee-leaves",
-   "title": "The Employee Leaves",
-   "length": "1:03",
-   "text": "HR ends Sam's job. Active Directory, Entra, ServiceNow, and AWS each disable the account, with no ticket.",
-   "clip": "N08-leaving"
-  },
-  {
-   "id": "07-conditional-access-and-mfa",
-   "title": "Conditional Access And MFA",
-   "length": "0:54",
-   "text": "Twelve sign-in policies are written as code, and ten are enforced. One pull request turns one policy on.",
-   "clip": "N18-conditional-access"
-  },
-  {
-   "id": "08-break-glass-accounts",
-   "title": "Break-Glass Accounts",
-   "length": "0:48",
-   "text": "Two emergency admin accounts are out of every sign-in policy (the first drill checked 11 of 11). A drill examines them, and a Sentinel rule reports each sign-in.",
-   "clip": "N19-break-glass"
-  },
-  {
-   "id": "09-temporary-admin-rights",
-   "title": "Temporary Admin Rights",
-   "length": "1:03",
-   "text": "An admin has no standing rights. He activates the help-desk role in PIM for a limited time, with a reason.",
-   "clip": "N05-the-master-key"
-  },
-  {
-   "id": "10-admin-passwords-and-recorded-sessions",
-   "title": "Admin Passwords And Recorded Sessions",
-   "length": "1:46",
-   "text": "Key Vault holds the admin secrets, Terraform reads a secret and keeps no copy, and Azure Bastion records the admin session. The first recorded sessions used a shared domain admin password.",
-   "clip": "N11-admin-passwords-and-sessions"
-  },
-  {
-   "id": "11-harden-active-directory",
-   "title": "Harden Active Directory",
-   "length": "1:14",
-   "text": "Admin tiers keep top admins off lower-tier computers. A short test refused the Tier 0 admin on a Tier 2 PC; no computer sits in those tiers yet. A scan shows the state before and after.",
-   "clip": "N12-hardening-ad"
-  },
-  {
-   "id": "12-admin-access-in-aws-and-azure",
-   "title": "Admin Access In AWS And Azure",
-   "length": "1:06",
-   "text": "People reach an AWS server shell only through Session Manager, during a temporary admin window. My automation role still had standing admin and opened a shell with no activation. In Azure an admin borrows a narrow VM role.",
-   "clip": "N15-aws-server-access-and-azure-least-privilege"
-  },
-  {
-   "id": "13-access-governance",
-   "title": "Access Governance",
-   "length": "1:14",
-   "text": "Access reviews, access that expires, and blocked combinations of access, each configured as code.",
-   "clip": "N10-microsoft-features"
-  },
-  {
-   "id": "14-service-accounts-and-robots",
-   "title": "Service Accounts And Robots",
-   "length": "0:39",
-   "text": "The first inventory found 19 app and managed identities and 27 findings. Eight had no owner then; a re-run found none. User-type service accounts are not in this inventory.",
-   "clip": "N21-service-accounts"
-  },
-  {
-   "id": "15-audit-evidence",
-   "title": "Audit Evidence",
-   "length": "1:12",
-   "text": "One click files seven evidence records in a store that the writers cannot change or delete. Each record has a SHA-256 hash. In the lab the store's policy stays Unlocked.",
-   "clip": "N09-the-logbook"
-  },
-  {
-   "id": "16-detection-in-sentinel",
-   "title": "Detection In Sentinel",
-   "length": "0:54",
-   "text": "A detection rule, written as code, finds an admin activation and opens an incident in Microsoft Sentinel.",
-   "clip": "N06-the-cameras"
-  },
-  {
-   "id": "17-detection-in-splunk",
-   "title": "Detection In Splunk",
-   "length": "0:46",
-   "text": "The same rules in the Splunk search language, tested on the same test events. One fired on live tenant rows.",
-   "clip": "N07-the-second-camera"
-  },
-  {
-   "id": "18-contain-a-compromised-account",
-   "title": "Contain A Compromised Account",
-   "length": "1:02",
-   "text": "A Sentinel incident asks a named approver in Teams. After the approval, a playbook revokes the sessions and disables a cloud-only account. An account from Active Directory gets a flag for a person.",
-   "clip": "N22-contain-an-account"
-  },
-  {
-   "id": "24-prove-the-alarms-work",
-   "title": "Prove The Alarms Work",
-   "length": "1:27",
-   "text": "Six Sentinel rules never fired. Five pass their tests and stay quiet on the real logs. The Kerberoasting rule failed on rows in the real log shape, and the fix is in the repo, not deployed.",
-   "clip": "N24-prove-the-alarms-work"
-  },
-  {
-   "id": "19-change-access-with-code",
-   "title": "Change Access With Code",
-   "length": "2:06",
-   "text": "A Terraform change moves AWS access from nurses to cloud engineers, from commit to pull request to plan.",
-   "clip": "N01-the-blueprints"
-  },
-  {
-   "id": "20-checks-on-the-code",
-   "title": "Checks On The Code",
-   "length": "0:41",
-   "text": "A Kubernetes permission check, and scanners seen to fail on an unsafe file on every pull request.",
-   "clip": "N16-code-checks"
-  },
-  {
-   "id": "21-the-lab-in-vs-code-and-github",
-   "title": "The Lab In VS Code And GitHub",
-   "length": "0:55",
-   "text": "The code in VS Code, the GitHub Actions runs, the pull requests, and the approval before each apply.",
-   "clip": "N17-close-vscode-github"
-  },
-  {
-   "id": "22-move-an-app-from-ad-fs",
-   "title": "Move An App From AD FS",
-   "length": "1:02",
-   "text": "One app moves from AD FS, an older sign-in server, to Entra. The build and the tests are complete. The cut-over did not run.",
-   "clip": "N13-adfs-to-entra"
-  },
-  {
-   "id": "23-move-the-clinic-from-okta",
-   "title": "Move The Clinic From Okta",
-   "length": "1:19",
-   "text": "The hospital bought a clinic with three apps in Okta. One app moved to Entra, with a timed rollback. A tracker from live reads shows why the other two did not move.",
-   "clip": "N14-okta"
-  }
- ]
+  ]
 }

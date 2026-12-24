@@ -16,6 +16,12 @@ A working identity lab for a made-up hospital, built on **Microsoft Entra ID**, 
 - **Detection And Response.** Catching a bad sign-in, and shutting it down.
 - **Access As Code: Terraform And GitHub.** Changing access through a reviewed code change, not a click.
 
+## Ticket Activity
+
+23 tickets closed on 8 days. [See which ones](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/#activity)
+
+[![23 tickets closed on 8 days](activity.svg)](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/#activity)
+
 ## The Code
 
 - [Access packages in Terraform](chapters/1-joiner-mover-leaver/access-packages)
