@@ -51,6 +51,8 @@ Risky sign-ins in Sentinel and Splunk, Stolen account containment<br>
 Terraform and pull requests, Configuration drift<br>
 *Terraform, GitHub Actions*
 
+Every completed ticket is on the [All Tickets page](https://chromedata.github.io/Enterprise-IAM-Platform-Hire-To-Offboarding/tickets/).
+
 ## The Code
 
 - [Access packages in Terraform](chapters/1-joiner-mover-leaver/access-packages)
