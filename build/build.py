@@ -107,7 +107,7 @@ def tickets_page():
     head, rest = t.split("<main>", 1)
     foot = re.search(r"<footer>.*?</footer>", rest, re.S)[0]
     code = re.search(r'<nav>.*?(<a href="https://github.com/.*?</a>)</nav>', head, re.S)[1]
-    text = f"{len(tickets)} tickets, sorted by chapter and topic." + (" A star marks the ones on video." if any(x["star"] for x in tickets) else "")
+    text = f"{len(tickets)} tickets, sorted by chapter and topic." + (" A star marks the main ones." if any(x["star"] for x in tickets) else "")
     head = re.sub(r"<header>.*?</header>", lambda m: f'<header><div><h1>All Tickets</h1><p>{text}</p></div><nav><a href="./">Back To The Lab</a>{code}</nav></header>', head, flags=re.S)
     head = re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', lambda m: m[1] + text, head)
     for a, b in (
